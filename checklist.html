@@ -1,0 +1,2918 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="carbon">
+<title>Typhoon FGR4 (SYNTAX) — Checklist Operativa &amp; Glossario Sistemi</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Carbon style tokens */
+  --background: #ffffff;
+  --surface-container-low: #f4f4f4;
+  --surface-container: #f4f4f4;
+  --surface-container-high: #e0e0e0;
+
+  --on-surface: #161616;
+  --on-surface-variant: #525252;
+
+  --outline: #8d8d8d;
+  --outline-variant: #e0e0e0;
+
+  --primary: #0f62fe;
+  --on-primary: #ffffff;
+  --primary-container: #d0e2ff;
+  --on-primary-container: #161616;
+  --secondary: #6f6f6f;
+  --tertiary: #198038;
+  --error: #da1e28;
+  --on-error: #ffffff;
+
+  --data-1: #0f62fe;
+  --data-2: #6929c4;
+  --data-3: #005d5d;
+  --data-4: #9f1853;
+  --data-context: #8d8d8d;
+
+  --font-headline: 'IBM Plex Sans', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-label: 'IBM Plex Mono', monospace;
+
+  --rounded: 0.125rem;
+  --rounded-lg: 0.25rem;
+  --rounded-full: 0.75rem;
+
+  --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+  --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+  --rule: 1px solid var(--outline-variant);
+  --field-rule: 1px solid var(--outline);
+  --indicator: 2px solid var(--primary);
+
+  /* 2. Shared foundation tokens */
+  --positive: #198038;
+  --positive-container: #defbe6;
+  --warning: #8a6400;
+  --warning-container: #fcf4d6;
+  --error-container: #fff1f1;
+  --primary-hover: color-mix(in srgb, var(--primary), var(--on-surface) 25%);
+  --focus: var(--primary);
+
+  /* Tool type scale */
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1280px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Header & Masthead */
+.masthead {
+  border-bottom: var(--rule);
+  padding-bottom: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.masthead-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.mono-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--on-surface-variant);
+}
+
+.headline {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 300;
+  letter-spacing: 0;
+  line-height: 1.15;
+  margin: 0;
+  color: var(--on-surface);
+}
+.headline strong { font-weight: 600; }
+
+.lede {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--on-surface-variant);
+  font-size: var(--body-size);
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* Carbon Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 0;
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 400;
+  cursor: pointer;
+  text-decoration: none;
+  background-color: transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  padding-right: var(--space-lg);
+}
+.btn-primary:hover { background-color: var(--primary-hover); }
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-secondary:hover { background-color: var(--primary-container); color: var(--on-primary-container); }
+
+.btn-ghost {
+  background-color: var(--surface-container);
+  color: var(--on-surface);
+  border-color: var(--outline-variant);
+}
+.btn-ghost:hover { background-color: var(--surface-container-high); }
+
+.btn-danger-outline {
+  background-color: transparent;
+  color: var(--error);
+  border-color: var(--error);
+}
+.btn-danger-outline:hover { background-color: var(--error-container); }
+.btn-danger-armed {
+  background-color: var(--error);
+  color: var(--on-error);
+  border-color: var(--error);
+}
+
+.btn-sm {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.8125rem;
+}
+
+/* Metric Tiles Grid (Asymmetric 4-column Carbon strip) */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1.2fr 0.8fr 1fr;
+  gap: var(--space-md);
+}
+
+.metric-tile {
+  background-color: var(--surface-container);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.metric-tile.key-tile {
+  border-bottom: var(--indicator);
+}
+
+.metric-value {
+  font-family: var(--font-label);
+  font-weight: 300;
+  font-size: 1.875rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+}
+
+.metric-sub {
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+}
+
+.progress-track {
+  width: 100%;
+  height: 4px;
+  background-color: var(--surface-container-high);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--primary);
+  transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.progress-fill.is-complete {
+  background-color: var(--positive);
+}
+
+/* Phase Tabs Navigation */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+  border-bottom: var(--rule);
+  padding-bottom: var(--space-sm);
+}
+
+.section-title {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 300;
+  margin: 0;
+  line-height: 1.2;
+}
+.section-title strong { font-weight: 600; }
+
+.phase-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  border-bottom: var(--rule);
+  padding-bottom: 0;
+}
+
+.phase-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background-color: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+  font-weight: 400;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.phase-tab:hover {
+  background-color: var(--surface-container);
+  color: var(--on-surface);
+}
+.phase-tab.is-active {
+  border-bottom: var(--indicator);
+  color: var(--on-surface);
+  font-weight: 600;
+  background-color: var(--surface-container);
+}
+
+.phase-tab-count {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+.phase-tab-count.is-done {
+  color: var(--positive);
+  font-weight: 600;
+}
+
+/* Checklist Workspace */
+.checklist-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.phase-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  background-color: var(--surface-container);
+  padding: var(--space-md);
+  border-left: 3px solid var(--primary);
+}
+
+.phase-briefing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  max-width: 72ch;
+}
+.phase-briefing-title {
+  margin: 0;
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  color: var(--on-surface);
+}
+.phase-briefing-desc {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+.phase-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.checklist-list {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--rule);
+}
+
+.checklist-item {
+  border-bottom: var(--rule);
+  background-color: var(--background);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.checklist-item.is-checked {
+  background-color: var(--surface-container-low);
+}
+.checklist-item.is-highlighted {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+  background-color: var(--primary-container);
+}
+
+.item-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-sm);
+}
+
+.check-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+.check-box {
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--on-surface);
+  border-radius: var(--rounded);
+  background-color: var(--background);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--on-primary);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.check-btn:hover .check-box {
+  border-color: var(--primary);
+  background-color: var(--primary-container);
+}
+.checklist-item.is-checked .check-box {
+  background-color: var(--positive);
+  border-color: var(--positive);
+  color: var(--on-primary);
+}
+.check-box svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.checklist-item.is-checked .check-box svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.item-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  cursor: pointer;
+  padding: var(--space-xs);
+}
+
+.item-header-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.item-code {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+.item-title {
+  font-weight: 600;
+  font-size: 0.96875rem;
+  color: var(--on-surface);
+}
+.checklist-item.is-checked .item-title {
+  color: var(--on-surface-variant);
+  text-decoration: line-through;
+  text-decoration-color: var(--outline);
+}
+
+.item-summary {
+  font-size: 0.84375rem;
+  color: var(--on-surface-variant);
+}
+
+.item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--rounded-full);
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+  font-size: 0.75rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.tag-mono {
+  font-family: var(--font-label);
+  background-color: var(--surface-container-high);
+  color: var(--on-surface);
+}
+
+.tag-warn {
+  background-color: var(--warning-container);
+  color: var(--on-surface);
+}
+
+.expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  background-color: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  color: var(--on-surface);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.expand-btn:hover { background-color: var(--surface-container-high); }
+.expand-btn[aria-expanded="true"] {
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: var(--primary);
+}
+.expand-btn svg {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.expand-btn[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+/* Collapsible Procedure Drawer */
+.item-drawer {
+  display: none;
+  background-color: var(--surface-container);
+  border-top: var(--rule);
+  padding: var(--space-md) var(--space-lg) var(--space-lg) var(--space-lg);
+}
+.item-drawer.is-open {
+  display: block;
+}
+
+.drawer-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.drawer-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.drawer-subhead {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-variant);
+  margin: 0;
+  padding-bottom: var(--space-xs);
+  border-bottom: var(--rule);
+}
+
+/* Step-by-Step Cockpit Flow Chain */
+.flow-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.flow-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr) auto minmax(0, 1.25fr);
+  align-items: stretch;
+  gap: var(--space-xs);
+  background-color: var(--background);
+  border: var(--rule);
+  padding: var(--space-sm);
+}
+
+.flow-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  background-color: var(--surface-container-low);
+}
+.flow-cell.is-output {
+  background-color: var(--primary-container);
+}
+
+.flow-cell-kicker {
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+}
+.flow-cell.is-output .flow-cell-kicker {
+  color: var(--on-primary-container);
+}
+
+.flow-cell-val {
+  font-size: 0.84375rem;
+  font-weight: 500;
+  color: var(--on-surface);
+}
+.flow-cell.is-output .flow-cell-val {
+  color: var(--on-primary-container);
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+}
+
+.flow-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  font-family: var(--font-label);
+  font-weight: 600;
+  padding: 0 var(--space-xs);
+}
+
+/* Explanation & Caveats */
+.explain-box {
+  background-color: var(--background);
+  border: var(--rule);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.explain-text {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--on-surface);
+  line-height: 1.55;
+}
+.caveat-strip {
+  background-color: var(--warning-container);
+  border-left: 3px solid var(--warning);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.84375rem;
+  color: var(--on-surface);
+}
+.caveat-strip strong {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-right: var(--space-xs);
+}
+
+.glossary-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding-top: var(--space-xs);
+}
+
+.glossary-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  background-color: var(--background);
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.glossary-jump-btn:hover {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+.glossary-jump-btn svg { width: 14px; height: 14px; }
+
+/* Glossary Section */
+.glossary-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 2px solid var(--on-surface);
+}
+
+.glossary-controls {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.4fr) minmax(200px, 1fr) auto;
+  gap: var(--space-md);
+  align-items: end;
+  background-color: var(--surface-container);
+  padding: var(--space-md);
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.field-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-variant);
+}
+
+.field-input, .field-select {
+  height: 44px;
+  background-color: var(--background);
+  border: 0;
+  border-bottom: var(--field-rule);
+  padding: 0 var(--space-md);
+  font-size: 0.9375rem;
+  color: var(--on-surface);
+  border-radius: 0;
+  width: 100%;
+}
+.field-select {
+  padding-right: var(--space-xl);
+}
+.field-input:focus, .field-select:focus {
+  border-bottom: 2px solid var(--primary);
+}
+
+.category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.cat-pill {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--outline-variant);
+  background-color: var(--background);
+  color: var(--on-surface-variant);
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.cat-pill:hover {
+  background-color: var(--surface-container-high);
+  color: var(--on-surface);
+}
+.cat-pill.is-active {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+  font-weight: 500;
+}
+
+.return-banner {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+  padding: var(--space-sm) var(--space-md);
+  border-left: 3px solid var(--primary);
+}
+.return-banner.is-visible { display: flex; }
+
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.glossary-card-wrap {
+  container-type: inline-size;
+}
+
+.glossary-card {
+  height: 100%;
+  background-color: var(--surface-container);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-top: 2px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.glossary-card.is-targeted {
+  background-color: var(--primary-container);
+  border-top: 2px solid var(--primary);
+  box-shadow: var(--shadow-1);
+}
+
+.glossary-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  border-bottom: var(--rule);
+  padding-bottom: var(--space-sm);
+}
+
+.glossary-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.glossary-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  line-height: 1.3;
+}
+
+.glossary-loc {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+}
+
+.glossary-body {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--on-surface);
+  line-height: 1.55;
+}
+
+.glossary-specs {
+  background-color: var(--background);
+  padding: var(--space-sm);
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  border-left: 2px solid var(--outline);
+}
+
+.glossary-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-top: var(--space-xs);
+  border-top: var(--rule);
+}
+
+.glossary-ref-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.empty-state {
+  background-color: var(--surface-container);
+  padding: var(--space-xl);
+  border-left: 3px solid var(--outline);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.footer-note {
+  border-top: var(--rule);
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-xl);
+  color: var(--on-surface-variant);
+  font-size: 0.8125rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* Container queries for step flow & glossary */
+@container (max-width: 340px) {
+  .glossary-badges { flex-direction: column; align-items: flex-start; }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .drawer-grid { grid-template-columns: minmax(0, 1fr); }
+  .flow-step {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .flow-arrow {
+    justify-content: flex-start;
+    padding: 0 var(--space-sm);
+    transform: rotate(90deg);
+    width: fit-content;
+  }
+  .glossary-controls { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+  .metrics-grid { grid-template-columns: minmax(0, 1fr); }
+  .item-row {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+  .item-meta {
+    grid-column: 2 / -1;
+    justify-content: space-between;
+  }
+  .item-drawer { padding: var(--space-md); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#161616">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Typhoon">
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+</head>
+<body>
+
+<main class="page-grid">
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="masthead-top">
+      <div>
+        <div class="mono-label">TYPHOON FGR4 (SYNTAX) · DCS WORLD · ALPHA 9.3 / BUILD 714E38EA</div>
+        <h1 class="headline">Checklist Operativa &amp; <strong>Glossario Sistemi</strong></h1>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary" onclick="jumpToGlossarySection()">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>Vai al Glossario</span>
+        </button>
+        <button type="button" id="btn-reset-all" class="btn btn-danger-outline" onclick="handleResetAll(this)">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Azzera Checklist</span>
+        </button>
+      </div>
+    </div>
+    <p class="lede">
+      Guida interattiva cliccabile per la gestione completa dell’Eurofighter Typhoon FGR4 in DCS World. Ogni voce include la sequenza esatta in cabina (controllo → azione → riscontro su MHDD/HUD), la spiegazione funzionale e i collegamenti diretti al dizionario tecnico di sistemi, switch e armamenti.
+    </p>
+  </header>
+
+  <!-- Summary Metrics -->
+  <section class="metrics-grid" aria-label="Stato avanzamento checklist">
+    <div class="metric-tile key-tile">
+      <span class="mono-label">Progresso Totale</span>
+      <div class="metric-value" id="metric-total-pct">0%</div>
+      <div class="progress-track"><div class="progress-fill" id="metric-total-bar"></div></div>
+      <span class="metric-sub" id="metric-total-sub">0 di 0 voci completate</span>
+    </div>
+    <div class="metric-tile">
+      <span class="mono-label">Fase Attiva</span>
+      <div class="metric-value" id="metric-phase-count">0 / 0</div>
+      <span class="metric-sub" id="metric-phase-name">Pre-Flight &amp; Cold Start</span>
+    </div>
+    <div class="metric-tile">
+      <span class="mono-label">Voci Glossario</span>
+      <div class="metric-value" id="metric-glossary-count">0</div>
+      <span class="metric-sub">Sistemi, switch, sensori e armi</span>
+    </div>
+    <div class="metric-tile">
+      <span class="mono-label">Riferimento Spawn (Alpha 9.3)</span>
+      <div class="metric-value" style="font-size:1.125rem; font-weight:500;">L/R GEN ON · PARK BRK ON</div>
+      <span class="metric-sub">Cold start: Canopy aperto · Radar già ON (non premere I)</span>
+    </div>
+  </section>
+
+  <!-- Checklist Section -->
+  <section id="checklist-section" class="checklist-workspace" aria-label="Checklist operativa interattiva">
+    <div class="section-head">
+      <div>
+        <span class="mono-label">Procedure Normali, Combattimento &amp; Emergenze</span>
+        <h2 class="section-title">Fasi Operative <strong>Checklist</strong></h2>
+      </div>
+      <div class="phase-controls">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="expandAllInPhase()">Espandi tutte le procedure</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="collapseAllInPhase()">Comprimi tutte</button>
+        <button type="button" id="btn-reset-phase" class="btn btn-danger-outline btn-sm" onclick="handleResetPhase(this)">Azzera fase</button>
+      </div>
+    </div>
+
+    <!-- Phase Tabs -->
+    <nav class="phase-tabs" id="phase-tabs" role="tablist" aria-label="Fasi di volo"></nav>
+
+    <!-- Active Phase Briefing -->
+    <div class="phase-toolbar" id="phase-toolbar">
+      <div class="phase-briefing">
+        <h3 class="phase-briefing-title" id="phase-title"></h3>
+        <p class="phase-briefing-desc" id="phase-desc"></p>
+      </div>
+      <div class="phase-controls">
+        <button type="button" class="btn btn-primary btn-sm" onclick="toggleAllChecksInPhase()">Segna / Deseleziona tutta la fase</button>
+      </div>
+    </div>
+
+    <!-- Checklist Items -->
+    <div class="checklist-list" id="checklist-list"></div>
+  </section>
+
+  <!-- Searchable Glossary Section -->
+  <section id="glossary-section" class="glossary-section" aria-label="Glossario tecnico ricercabile">
+    <div class="section-head">
+      <div>
+        <span class="mono-label">Enciclopedia di Bordo &amp; Armamento</span>
+        <h2 class="section-title">Glossario <strong>Sistemi, Switch &amp; Armi</strong></h2>
+      </div>
+      <span class="mono-label" id="glossary-results-label">0 voci</span>
+    </div>
+
+    <!-- Contextual Return Banner when jumped from Checklist -->
+    <div id="return-banner" class="return-banner" role="status">
+      <span id="return-banner-text">Visualizzazione voce collegata dalla checklist.</span>
+      <button type="button" class="btn btn-primary btn-sm" onclick="returnToSourceChecklistItem()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+        <span id="return-banner-btn-label">Torna alla checklist</span>
+      </button>
+    </div>
+
+    <!-- Search & Filter Controls -->
+    <div class="glossary-controls">
+      <div class="field-group">
+        <label for="glossary-search" class="field-label">Cerca nel glossario (nome, acronimo, tasto DCS o funzione)</label>
+        <input type="search" id="glossary-search" class="field-input" oninput="handleGlossarySearch(this.value)" placeholder="Es. PWIV, MASS, RAlt+M, FLIR, Meteor, APU, NWS…">
+      </div>
+      <div class="field-group">
+        <label for="glossary-cat-select" class="field-label">Filtra per categoria</label>
+        <select id="glossary-cat-select" class="field-select" onchange="handleGlossaryCategorySelect(this.value)">
+          <option value="all">Tutte le categorie</option>
+        </select>
+      </div>
+      <div>
+        <button type="button" class="btn btn-ghost" onclick="clearGlossaryFilters()">Pulisci filtri</button>
+      </div>
+    </div>
+
+    <div class="category-pills" id="category-pills" role="group" aria-label="Filtri rapidi categoria"></div>
+
+    <div class="glossary-grid" id="glossary-grid"></div>
+  </section>
+
+  <!-- Sources Footer -->
+  <footer class="footer-note">
+    <div><strong>Fonti tecniche utilizzate:</strong> Documentazione SYNTAX Typhoon FGR4 Closed Alpha — Getting Started Part A &amp; Part B, Alpha 9.3 Start-up Guide (14 Dic 2026), Quick Start (Build 714e38ea), User Manual v1.0.7, Pilot Reference HUD &amp; Navigation Guides, Kneeboard Cards e Known Issues / Changelog.</div>
+    <div><strong>Nota di terminologia:</strong> In conformità al gergo aeronautico NATO/RAF, sigle avioniche e diciture stampate in cabina (es. <em>HUD, MHDD, UFD, MASS, Late Arm, NWS, APU, FCS, MIDS, TACAN, CCIP/AUTO, PWIV</em>) sono mantenute in lingua originale affiancate dalla spiegazione operativa in italiano.</div>
+  </footer>
+</main>
+
+<api-shim></api-shim>
+<script>
+// ==================== DATA: GLOSSARY ====================
+const GLOSSARY_CATEGORIES = [
+  { id: `cockpit`, label: `Cockpit & Comandi` },
+  { id: `displays`, label: `Display & Avionica` },
+  { id: `systems`, label: `Motori & Impianti` },
+  { id: `nav`, label: `Navigazione & Datalink` },
+  { id: `aa`, label: `Armi Aria-Aria` },
+  { id: `ag`, label: `Armi Aria-Suolo` },
+  { id: `sensors`, label: `Sensori & Difesa` }
+];
+
+const GLOSSARY_ENTRIES = [
+  {
+    id: `gang-bar`,
+    cat: `cockpit`,
+    title: `Gang Bar Anteriore (Power & Radios Bank)`,
+    code: `CONSOLE DX · 7 SWITCH`,
+    keybind: `Gang bar handle: throw every switch ON`,
+    location: `Console destra, banco interruttori anteriore (impugnatura interna)`,
+    summary: `Barra meccanica di comando simultaneo che porta in avanti su ON tutti i 7 interruttori principali di alimentazione a corrente continua e radio: BATT (batteria), entrambe le pompe combustibile di sovralimentazione (L/R BOOST PUMP), RAD 1, RAD 2, MIDS e VOICE.`,
+    specs: `In Alpha 9.3 lo spawn a freddo ha tutti e 7 gli switch su OFF (indietro). Con la sola batteria accesa partono i test FCS (60 s), ma HUD e MHDD restano spenti fino al collegamento del Ground Power o al raggiungimento di APU RUN.`
+  },
+  {
+    id: `mass`,
+    cat: `cockpit`,
+    title: `MASS — Master Armament Safety Switch (Arm 1 di 2)`,
+    code: `SAFE / STBY / LIVE`,
+    keybind: `LAlt+M (su) · LCtrl+M (giù)`,
+    location: `Console destra (selettore a 3 posizioni)`,
+    summary: `Primo livello di sicurezza dell’armamento. Su SAFE isola i circuiti d’arma; su STBY alimenta i sistemi d’arma e commuta automaticamente l’MHDD destro sul formato STORES (senza consentire il lancio); su LIVE abilita il rilascio in volo.`,
+    specs: `Allo spawn è su SAFE. Se lasciato su LIVE a terra compare l’avviso ambra MASS su PWR UP. Per fuoco A/A richiede anche Late Arm su ARM.`
+  },
+  {
+    id: `late-arm`,
+    cat: `cockpit`,
+    title: `Late Arm Slider (Arm 2 di 2)`,
+    code: `ARM / SAFE`,
+    keybind: `LCtrl+L (toggle)`,
+    location: `Barra di comando (Stick — solo keybind, nessun click point)`,
+    summary: `Secondo livello di sicurezza situato sull’impugnatura della cloche, specifico per il grilletto (trigger) aria-aria. Senza Late Arm su ARM il grilletto non spara missili A/A né il cannone.`,
+    specs: `In Alpha/v1.0.7 uno switch fisico su HOTAS potrebbe risultare disallineato allo spawn: se sull’HUD compare LATE ARM, ciclare lo switch su OFF e nuovamente su ON.`
+  },
+  {
+    id: `xy-controller`,
+    cat: `cockpit`,
+    title: `X-Y Controller & Pulsante Insert`,
+    code: `CURSORE MHDD`,
+    keybind: `Throttle X-Y axis + Insert (no default)`,
+    location: `Manetta (Thumb Controller — nessun click point)`,
+    summary: `Controllo pollice per muovere il cursore X-Y sui tre MHDD (passando da uno schermo all’altro oltrepassando i bordi laterali). La pressione (Insert) seleziona l’elemento sotto il cursore.`,
+    specs: `Pressione breve (< 1 s): seleziona o apre il box traccia / waypoint. Pressione lunga (> 1 s): esegue la funzione secondaria su alcune pagine. Zona morta predefinita 0.2 per prevenire drift.`
+  },
+  {
+    id: `throttle-latch`,
+    cat: `cockpit`,
+    title: `Throttle Latch & Gate (IDLE / HP SHUT)`,
+    code: `FERMO MANETTE`,
+    keybind: `LAlt+Home (Latch) · LAlt+Up (IDLE) · LAlt+Down (HP SHUT)`,
+    location: `Quadrante manette (Console sinistra — solo keybind)`,
+    summary: `Fermo meccanico virtuale (non disegnato in 3D) che impedisce il passaggio involontario tra spegnimento (HP SHUT) e minimo (IDLE). Va tenuto premuto mentre si comanda IDLE in avviamento o HP SHUT allo spegnimento.`,
+    specs: `In Alpha 9.3 è possibile selezionare IDLE prima che l’APU raggiunga RUN: l’avviamento resta in coda e parte appena c’è aria compressa. I due motori hanno manette indipendenti (split throttles).`
+  },
+  {
+    id: `lp-cocks`,
+    cat: `cockpit`,
+    title: `LP Fuel Cocks & Guardie Arancioni`,
+    code: `L LP / R LPO`,
+    keybind: `LP cock guard / LP fuel cock left & right`,
+    location: `Console sinistra (L) e Console destra esterna al banco anteriore (R LPO)`,
+    summary: `Rubinetti di intercettazione combustibile a bassa pressione (Low Pressure) per motore sinistro e destro, protetti da una guardia arancione. Il click con la guardia abbassata viene rifiutato; il keybind del rubinetto solleva automaticamente la guardia.`,
+    specs: `Se un rubinetto resta chiuso mentre si porta la manetta su IDLE, il motore non si avvia: riportare su HP SHUT, aprire il rubinetto e ridare IDLE.`
+  },
+  {
+    id: `park-brk`,
+    cat: `cockpit`,
+    title: `PARK BRK — Freno di Stazionamento`,
+    code: `ON / OFF`,
+    keybind: `LAlt+P (toggle)`,
+    location: `Console posteriore sinistra, accanto ai tasti GBOX`,
+    summary: `Leva del freno di stazionamento. Click sinistro porta la leva avanti su ON, click destro la porta indietro su OFF.`,
+    specs: `In Alpha 9.3 tutti gli spawn a terra (sia Cold che Hot) iniziano con PARK BRK ON. Il rifornimento/riarmo a motore acceso (hot rearm) richiede PARK BRK ON affinché il modello segnali 0% RPM a DCS in vista F2.`
+  },
+  {
+    id: `fcs-rset`,
+    cat: `cockpit`,
+    title: `FCS RSET & Pulsante TEST`,
+    code: `NWS · T/O TRIM · FCS`,
+    keybind: `FCS RSET (NWS engage, T/O trim, FCS reset)`,
+    location: `Console sinistra (lampada FCS RSET e interruttore protetto TEST)`,
+    summary: `Pulsante luminoso che, una volta completato il BIT dell’FCS con entrambi i motori avviati (messaggio FCS READY), carica il software di volo, inserisce lo sterzo ruotino (NWS) e imposta il trim di decollo.`,
+    specs: `Premuto prima di FCS READY non ha effetto. Se su PWR UP compare FCS NOGO rosso (check attuatori interrotto): sollevare la guardia TEST (click destro), premere TEST, richiudere la guardia e premere FCS RSET.`
+  },
+  {
+    id: `keypad`,
+    cat: `cockpit`,
+    title: `Keypad (DEK), MB, DWP, CHD & SWP`,
+    code: `UNITA' DATI SX`,
+    keybind: `Click su DEK 0–9, CLR, ENT, CHD, SWP`,
+    location: `Pannello frontale sinistro, a sinistra dell’MHDD sinistro`,
+    summary: `Tastierino numerico con schermo a 4 righe (cursore >), finestra MB (pressione barometrica regolata con manopola BARO-SET) e finestra DWP (waypoint di destinazione sopra il successivo).`,
+    specs: `CHD (Change Destination) avanza al waypoint successivo (o riprende da HOLD). SWP apre NEW WP per l’inserimento manuale coordinate (DDMMSSs / DDDMMSSs), quota e tipologia.`
+  },
+  {
+    id: `attention-getters`,
+    cat: `cockpit`,
+    title: `Attention Getters & Pannello Avvisi (REV / PAGE)`,
+    code: `MASTER CAUTION / WARN`,
+    keybind: `RShift+N (Attention getter: cancel)`,
+    location: `Pannello frontale superiore (lampade rosse/ambra) e pannello avvisi`,
+    summary: `Indicatori luminosi lampeggianti accompagnati da tono acustico all’insorgere di una nuova avaria o allarme (es. CANOPY aperto oltre 40% RPM, GEN off). La pressione silenzia il suono e fissa le luci finché persiste la causa.`,
+    specs: `Alcuni guasti (DWP PWR, AVNC BUS, CKPT BUS, doppio guasto CIU/CSG) forzano il pannello avvisi su REV rendendo inattivo il tasto REV.`
+  },
+  {
+    id: `canopy-ctrl`,
+    cat: `cockpit`,
+    title: `Comando Tettuccio (Canopy)`,
+    code: `APRI / CHIUDI`,
+    keybind: `RCtrl+C (tap apre, hold chiude)`,
+    location: `Sotto il bordo destro del cockpit (switch) o keybind`,
+    summary: `Apre (~6 s) e chiude con blocco (~7 s e segnalatore acustico) il tettuccio. Funziona solo a terra sotto i 40 nodi con batteria ON. Click sinistro apre, click destro mantenuto chiude.`,
+    specs: `In Alpha 9.3 il Cold Start parte con tettuccio aperto. Se entrambi i motori raggiungono il 40% di giri con tettuccio sbloccato si accende l’allarme rosso CANOPY con messaggio vocale.`
+  },
+  {
+    id: `hud-system`,
+    cat: `displays`,
+    title: `HUD & Pannello Controllo HUD`,
+    code: `HEAD-UP DISPLAY`,
+    keybind: `RAlt+P (power) · RAlt+D (DCLT) · RAlt+T (test)`,
+    location: `Vetro combinatore frontale e pannello sotto il vetro`,
+    summary: `Proietta i dati primari di volo e tattici: velocità indicata (KIAS nell’anello di punti), Mach/GS, fattore di carico G, energy caret (±3 kt/s), scala prua, blocco waypoint, simbologia A/A, CCIP/AUTO e pagina avvicinamento APP (<250 kt).`,
+    specs: `Pannello HUD: LOCK/VV (cerchio fisso con stelo verticale vs vettore velocità mobile), GS/M, DCLT (NOR/MAX/MIN), BARO/RAD (baro/radalt/BOTH), FLIR. Rotelle BRT, BAL, CON, DEP (click SX giù, DX su).`
+  },
+  {
+    id: `mhdd`,
+    cat: `displays`,
+    title: `MHDD — Multi-Function Head-Down Displays`,
+    code: `SX · CEN · DX (K01–K17)`,
+    keybind: `K03 NORM ripristina il formato di fase`,
+    location: `Cruscotto principale: 3 schermi con 17 tasti perimetrali ciascuno`,
+    summary: `I tre schermi principali si riconfigurano automaticamente in base alla fase di volo. A terra: SX = PWR UP, CEN = PA, DX = ENG. In volo NAV: SX = ATK, CEN = PA, DX = ELEV. In A/A o MASS STBY: DX = STORES.`,
+    specs: `Tasti rapidi standard sulle pagine sistemi: K01 CHKL/W, K03 NORM, K04 DASS, K07 HUD, K08 STOR, K09 FREQ, K10 WPT, K11 HYD, K12 ENG/PWR UP, K13 FUEL/ATCK, K14 ELEV.`
+  },
+  {
+    id: `pwr-up`,
+    cat: `displays`,
+    title: `PWR UP — Pagina Avviamento e Readiness`,
+    code: `MHDD SX (A TERRA)`,
+    keybind: `K12 PWR UP`,
+    location: `MHDD Sinistro (automatico a terra)`,
+    summary: `Mostra la lista dei sottosistemi non pronti (box ambra: PARK BRAKE, START ENGINES, LEFT/RIGHT GEN, CANOPY, LP COCK, BOOST PUMP), lo stato di allineamento INS (NM/H e timer) e il box di sintesi verde GO / ambra NOT READY / rosso NOGO.`,
+    specs: `Le due righe CRYP ERROR (assenza chiavi crypto) compaiono a terra ma non bloccano il GO; si rimuovono con MDEF MISC → CRYP SUPP.`
+  },
+  {
+    id: `pa-hsi`,
+    cat: `displays`,
+    title: `PA (Pilot Awareness) & HSI`,
+    code: `MHDD CEN · K09 HSI`,
+    keybind: `K03 NORM (PA) · K09 (toggle HSI)`,
+    location: `MHDD Centrale (formato predefinito in tutte le fasi)`,
+    summary: `PA è la mappa tattica mobile con rotta, waypoint, tracce radar/MIDS fuse e overlay di missione (linee ciano aerocisterne con quota/TACAN, anelli SAM con asterisco * se rilevati da RWR, disegni tattici). K09 commuta all’HSI (rosa graduata, BRG/RNG, manopole HDG/CRS).`,
+    specs: `Un doppio Insert su un waypoint della mappa PA lo seleziona come punto di destinazione. Insert sulla velocità a terra (GS) o sul simbolo anticipo/ritardo ne abilita la visualizzazione.`
+  },
+  {
+    id: `atk-elev`,
+    cat: `displays`,
+    title: `ATK & ELEV — Formati Radar Aria-Aria`,
+    code: `MHDD SX (ATK) · DX (ELEV)`,
+    keybind: `K13 ATCK · K14 ELEV · Enter/Back (Lock/RTS)`,
+    location: `MHDD Sinistro (ATK) e MHDD Destro in NAV (ELEV)`,
+    summary: `ATK mostra la scansione orizzontale radar (scale 20–80 NM o chiusura in VS), il cursore X-Y con quote coperte in blu, bersagli (quadrato ambra = sconosciuto, disco verde = amico, contorno bianco = traccia radar propria, barretta superiore = fuso con MIDS) e lock (4 tratti diagonali). ELEV mostra il profilo verticale.`,
+    specs: `Il radar parte già ON allo spawn (NON premere I). Inizia a trasmettere dopo il decollo trascorsi 280 s dall’accensione batteria (prima mostra WARM UP / RDR STBY).`
+  },
+  {
+    id: `stores-page`,
+    cat: `displays`,
+    title: `STORES — Pagina Gestione Armamento`,
+    code: `MHDD DX (MASS STBY)`,
+    keybind: `K08 STOR (automatico con MASS STBY)`,
+    location: `MHDD Destro`,
+    summary: `Consente la selezione di tutte le armi e l’accensione del pod FLIR: K02 PWIV, K05 GUN, K06 NO WPN (deseleziona arma), K11 APK/WS, K15 FLIR ON, K16 SRAM. In alto a destra mostra lo stato MASS e in basso a sinistra il conteggio residuo (WPN).`,
+    specs: `Un’arma esaurita resta selezionabile nel ciclo e visualizza conteggio 0 (es. PWIV 0, BRIM 0, SS 0).`
+  },
+  {
+    id: `ufd`,
+    cat: `displays`,
+    title: `UFD — Up-Front Display & Pannello Carburante/Radio`,
+    code: `L1–L3 · R1–R3`,
+    keybind: `Up-Front Display left/right keys`,
+    location: `Sotto il pannello HUD, sopra i quadranti motori e finestre FWD/REAR/TOTAL`,
+    summary: `Display testuale con 6 tasti laterali per gestire velocemente RAD 1 (L1), RAD 2 (L2), pagina MIDS/COMMS (L3), cambio canale su/giù (R1/R2) e frequenza di guardia UHF/VHF (R3 GRDU/GRDV).`,
+    specs: `Sotto l’UFD si trovano i due indicatori analogici motore, i totalizzatori carburante in kg (FWD, REAR, TOTAL) e le due finestre numeriche dei canali RAD 1 e RAD 2.`
+  },
+  {
+    id: `mdef`,
+    cat: `displays`,
+    title: `MDEF — Sub-System & Moding Keys`,
+    code: `12 SUB-SYSTEM + 12 MODING`,
+    keybind: `Click su palpebra sinistra`,
+    location: `Palpebra sinistra (Glareshield): A/S, XMIT, RAD1/2, DAS, MISC, NIS, INT, XPDR, NAV, AIDS, MIDS`,
+    summary: `Selezionando un tasto di sottosistema, i 12 tasti di modo adiacenti mostrano le funzioni dedicate (numerate da 1 a 12). Ripremere lo stesso tasto chiude il set; legende fioche indicano funzioni non ancora modellate.`,
+    specs: `Set chiave: NAV (rotta AUTO/MAN, CHD Wnnn, HOLD, EDIT RTE), MISC (CRYP SUPP, FAIL TEST, GPWS), XMIT (ALL SLNT, ALL NORM, RDR SBY/ON), A/S (LASR CODE), AIDS (TACAN), MIDS (NET A/B).`
+  },
+  {
+    id: `warnings-chkl`,
+    cat: `displays`,
+    title: `W (Warnings) & CHKL (Checklists)`,
+    code: `K01 W / CHKL`,
+    keybind: `LCtrl+LShift+C (CHKL su MHDD SX)`,
+    location: `Tasto K01 sulle pagine sistemi`,
+    summary: `Quando non ci sono avvisi attivi K01 apre CHKL (liste K05 NORM e K06 EMER per controlli rotta/HSI/vento o procedure d’emergenza). Con allarmi attivi K01 apre W (tasti K02 PROC/CONS, K17 NEXT, e tasto PLUS per aprire il sistema guasto sull’MHDD sinistro).`,
+    specs: `Su MISC tasto 6 è disponibile il menu diagnostico FAIL TEST (tasto 11 PAGE, tasto 12 CLR ALL) per simulare o azzerare avarie di prova.`
+  },
+  {
+    id: `apu-airdrive`,
+    cat: `systems`,
+    title: `APU & Valvola AIR DRIVE`,
+    code: `START / STOP · AUTO`,
+    keybind: `Click console DX (piastra giallo/nera)`,
+    location: `Console destra, esternamente al banco anteriore`,
+    summary: `L’APU (Auxiliary Power Unit) fornisce l’aria compressa necessaria a far ruotare i motori EJ200 in avviamento e alimenta i generatori se non si usa Ground Power. La valvola AIR DRIVE deve trovarsi su AUTO (centro): su OFF nessun motore si avvia.`,
+    specs: `Lo switch START/STOP è a ritorno elastico. La spia RUN nel tasto APU si accende per tutto il ciclo (~25 s fino a APU RUN). L’APU si spegne automaticamente 3–4 s dopo che entrambi i motori raggiungono IDLE.`
+  },
+  {
+    id: `gen-gpower`,
+    cat: `systems`,
+    title: `L GEN / R GEN & Ground Power`,
+    code: `ALIMENTAZIONE AC/DC`,
+    keybind: `Generator left/right ON · Comms menu (Ground Power)`,
+    location: `Console destra, banco posteriore`,
+    summary: `In Alpha 9.3 L GEN e R GEN partono già su ON allo spawn a freddo: non toccarli per evitare avvisi o disconnessioni. Per accendere subito MHDD, HUD e INS allo spawn (senza attendere APU RUN), richiedere Ground Power dal menu radio/comms.`,
+    specs: `Il Ground Power si scollega automaticamente allo stacco delle ruote dal suolo senza necessità di disconnessione manuale.`
+  },
+  {
+    id: `eng-hyd-fuel`,
+    cat: `systems`,
+    title: `Sistemi ENG, HYD & FUEL`,
+    code: `K12 ENG · K11 HYD · K13 FUEL`,
+    keybind: `Pagine sistemi su MHDD`,
+    location: `MHDD (ENG automatico a terra, decollo e atterraggio)`,
+    summary: `ENG visualizza NL/NH (idle a terra ~31–33% NL o ~57–61% a seconda della sub-build, ~64% NH; in riaccensione in volo mostra X BLEED IN PROG per ~20 s). HYD controlla i due impianti idraulici (attivi dal ~28% RPM). FUEL gestisce serbatoi interni, drop tank e opzione REFU (TOT, INT, SIM).`,
+    specs: `Ogni motore dispone di ECU propria che esegue un autotest di 2 s prima di iniziare la rotazione a terra.`
+  },
+  {
+    id: `fcs-trim`,
+    cat: `systems`,
+    title: `FCS, Trim & Piani Canard (Foreplanes)`,
+    code: `FLY-BY-WIRE`,
+    keybind: `LCtrl+T (Trim reset) · FCS RSET`,
+    location: `Sistema digitale di controllo volo`,
+    summary: `Sotto i 186 KIAS il trim di beccheggio varia il fattore di carico (G) mantenuto a cloche rilasciata (fino a ±0.5 G). Oltre i 186 KIAS il trim di beccheggio si annulla automaticamente (l’FCS mantiene 1 G hands-off). Trim di rollio e imbardata operano a tutte le velocità.`,
+    specs: `A terra a motore spento i canard riposano a bordo d’entrata abbassato. In corsa di atterraggio scendono a 30° a 120 kt con manette a IDLE e tornano neutri a 30 kt.`
+  },
+  {
+    id: `auto-rcvr`,
+    cat: `systems`,
+    title: `AUTO RCVR — Recupero Automatico (DRF)`,
+    code: `PULSANTE PROTETTO`,
+    keybind: `Auto recovery (DRF): engage / cancel`,
+    location: `Piedistallo centrale (guardia + pulsante)`,
+    summary: `Modalità di recupero automatico in caso di disorientamento spaziale: sollevare la guardia e premere per riportare il velivolo a un assetto livellato sicuro.`,
+    specs: `Durante l’intervento di AUTO RCVR l’MHDD centrale commuta temporaneamente su un HUD semplificato con orizzonte e quota barometrica.`
+  },
+  {
+    id: `gear-nws`,
+    cat: `systems`,
+    title: `Carrello & NWS (Nose Wheel Steering)`,
+    code: `LIMITE < 290 KIAS`,
+    keybind: `G (Landing Gear Up/Down)`,
+    location: `Pannello inferiore sinistro, sotto il Keypad`,
+    summary: `Il carrello va estratto sotto i 290 KIAS; la retrazione è inibita meccanicamente a terra. Con carrello esteso e sotto i 250 KIAS l’HUD commuta sulla pagina approccio (APP) e i fari taxi/atterraggio si accendono.`,
+    specs: `Lo sterzo ruotino (NWS, attivato da FCS RSET) offre ~43° a passo d’uomo, ~25° a 30 kt e si riduce a ~10° oltre i 60 kt. In frenata energica sopra 130 kt il muso tende di ~9° a sinistra (compensare con pedale destro).`
+  },
+  {
+    id: `ins`,
+    cat: `nav`,
+    title: `INS — Piattaforma Inerziale (ALGN NORM / MEMO)`,
+    code: `90 S / 30 S`,
+    keybind: `Opzione ALGN MEMO su PWR UP`,
+    location: `Visualizzazione su MHDD SX (PWR UP)`,
+    summary: `Il sistema di navigazione inerziale inizia l’allineamento appena alimentato (da Ground Power o APU RUN). L’allineamento standard (ALGN NORM) richiede ~90 s; selezionando ALGN MEMO su PWR UP si completa in ~30 s (ideale per scramble).`,
+    specs: `Il valore di deriva scende da 9.9 NM/H fino a 0.8 NM/H e poi mostra READY. Rullaggio e decollo non attendono l’INS, ma l’INS è indispensabile per navigazione e precisione armi.`
+  },
+  {
+    id: `mids-link16`,
+    cat: `nav`,
+    title: `MIDS — Datalink Link 16`,
+    code: `NET A · NET B · CONT`,
+    keybind: `MDEF MIDS · UFD L3`,
+    location: `MDEF tasto MIDS / UFD / Switch MIDS (solo bind)`,
+    summary: `Fornisce la situazione tattica condivisa (AWACS E-3A con EPLRS ON e caccia amici) fondendola con le tracce radar su PA e ATK (barretta bianca sopra la traccia). Su MDEF MIDS: key 1 NET A (def. 001), key 2 NET B (def. 002), key 3 CONT NET (def. 003), key 4 TXRX/RX, key 5 TASK ON, key 9 OWN DATA.`,
+    specs: `Inserire canali 0–127 (127 = NET OFF). MIDS su OFF o XMIT ALL SLNT silenzia la trasmissione mantenendo la ricezione (RX_ONLY).`
+  },
+  {
+    id: `tacan`,
+    cat: `nav`,
+    title: `TACAN — Navigazione Tattica & Aerocisterne`,
+    code: `T/R · A/A · AIDS`,
+    keybind: `MDEF AIDS (1 TAC ON/SBY, 3 A/A, 7 A/S, 9 DATA, 11 TXRX/RX)`,
+    location: `MDEF AIDS & XMIT (key 10 TACN)`,
+    summary: `Ricevitore TACAN (solo ricezione) compatibile con stazioni a terra, aerocisterne e unità navali configurate in missione. Richiede circa 3 minuti di riscaldamento dopo un avviamento a freddo.`,
+    specs: `Verificare sempre su MDEF XMIT che TACN sia abilitato per leggere la distanza (DME). Per il rifornimento in volo, associare un tasto HOTAS a "Tanker: Ready - Pre Contact".`
+  },
+  {
+    id: `sraam`,
+    cat: `aa`,
+    title: `ASRAAM / AIM-9M / IRIS-T (Classe SRAAM)`,
+    code: `IR SHORT-RANGE · PILONI 2 & 12`,
+    keybind: `RShift+1 (seleziona) · Space (sparo)`,
+    location: `Piloni alari esterni (K16 SRAM su STORES)`,
+    summary: `Missili aria-aria a guida infrarossa a corto raggio (ASRAAM e AIM-9M su FGR4 RAF; IRIS-T su Typhoon nazioni partner). Non richiedono obbligatoriamente un lock radar (tiro boresight sul muso).`,
+    specs: `Simbologia HUD: rombo tratteggiato (gapped diamond) durante la ricerca del seeker; esagono chiuso quando il seeker ha acquisito il bersaglio. Richiede MASS LIVE + Late Arm ARM.`
+  },
+  {
+    id: `mrm`,
+    cat: `aa`,
+    title: `Meteor & AIM-120C (MRM)`,
+    code: `RADAR BVR`,
+    keybind: `RShift+6 (cicla Meteor -> AIM-120C) · Space (sparo)`,
+    location: `Stazioni semi-incassate in fusoliera / piloni alari`,
+    summary: `Missili aria-aria a medio/lungo raggio a guida radar attiva. La prima pressione di RShift+6 seleziona Meteor, la seconda AIM-120C. Richiedono un aggancio radar attivo su ATK prima dello sparo.`,
+    specs: `Se alla pressione del grilletto il radar sta ancora completando il trasferimento dati verso il missile, l’HUD mostra RADAR WAIT: mantenere il lock fino al lancio.`
+  },
+  {
+    id: `gun-bk27`,
+    cat: `aa`,
+    title: `Cannone Mauser BK-27 (A/A & A/G)`,
+    code: `27 MM · K05 GUN`,
+    keybind: `RShift+2 (A/A gun) · Space (sparo)`,
+    location: `Radice alare destra (K05 su STORES)`,
+    summary: `Cannone interno da 27 mm impiegabile in modalità aria-aria (selettore cloche indietro / RShift+2, sparo con trigger Space) o aria-suolo (K05 GUN su STORES).`,
+    specs: `Attenzione: in modalità A/G, il pulsante RAlt+Space (Weapon Release) non ha alcun effetto sul cannone. In A/A la distanza viene mostrata in NM a lungo raggio e in piedi (ft) a corta distanza.`
+  },
+  {
+    id: `pwiv`,
+    cat: `ag`,
+    title: `Paveway IV (PWIV)`,
+    code: `BOMBA GUIDATA GPS / LASER`,
+    keybind: `RShift+3 (seleziona) · RAlt+B (CCIP/AUTO) · RAlt+Space (rilascio)`,
+    location: `Piloni subalari A/G (K02 PWIV su STORES)`,
+    summary: `Bomba guidata di precisione da 500 lb a doppia guida (INS/GPS + terminale Laser). In modalità AUTO (CCRP) si mantiene premuto RAlt+Space prima del punto di sgancio finché l’HUD comanda REL; in CCIP lo sgancio è istantaneo.`,
+    specs: `Inviluppo di separazione testato fino a 440 KIAS e 15° di bank (rilasciare sempre ad ali livellate). L’illuminazione laser in volo singolo guida la bomba sullo spot nella fase terminale.`
+  },
+  {
+    id: `apkws`,
+    cat: `ag`,
+    title: `APKWS (Pod LAU-131 · 7 Razzi Laser)`,
+    code: `A/G & ANTI-DRONE`,
+    keybind: `K11 APK/WS · RShift+D (DSG) · RShift+F (Laser)`,
+    location: `Piloni alari medi (presente in loadout A/A e A/G)`,
+    summary: `Razzi da 70 mm a guida laser. In A/G richiedono MASS LIVE, punto designato, laser attivo (K14 / LASE) e pressione singola di RAlt+Space. Contro droni in A/A: agganciare col radar, armare/accendere il laser (segue il lock) e sparare in leggera picchiata (~3 km) con trigger Space.`,
+    specs: `Se si aveva un lock radar attivo prima di passare ad APKWS A/G, premere Backspace (RTS) per pulire il lock prima della selezione.`
+  },
+  {
+    id: `storm-shadow`,
+    cat: `ag`,
+    title: `Storm Shadow (SS)`,
+    code: `CRUISE MISSILE · STAZIONI 4 & 10`,
+    keybind: `RShift+5 (next class) / Storm Shadow bind`,
+    location: `Piloni interni alari (stazioni 4 e 10)`,
+    summary: `Missile da crociera standoff a lungo raggio con navigazione verso coordinate GPS/waypoint designate. Dopo lo sgancio si separa dal pilone, apre le ali e vira in rotta.`,
+    specs: `Limite velocità di lancio aggiornato nella v1.0.7 fino a Mach 0.95 (precedente 0.86). Messaggi HUD di rifiuto lancio: SS TOO FAST, SS TOO HIGH, SS BANK, NO GPS, TOO SOON.`
+  },
+  {
+    id: `brimstone`,
+    cat: `ag`,
+    title: `Brimstone 2`,
+    code: `MISSILE TATTICO A/G`,
+    keybind: `STORES / A/G store: next class (RShift+5)`,
+    location: `Piloni subalari A/G (conteggio BRIM su STORES)`,
+    summary: `Missile aria-suolo di precisione impiegabile con designazione FLIR e illuminazione laser (versione laser) contro veicoli corazzati e bersagli puntiformi.`,
+    specs: `Il conteggio BRIM su STORES somma entrambe le varianti se il carico di missione è misto. Verificare sempre la designazione prima del lancio (NO TGT indica assenza di target designato).`
+  },
+  {
+    id: `flir-pod`,
+    cat: `sensors`,
+    title: `Targeting Pod (FLIR)`,
+    code: `K15 FLIR ON · K12 DSG · K14 LASR`,
+    keybind: `RShift+D (DSG) · RShift+U (UNDO) · RShift+A (Laser ARM) · RShift+F (LASE)`,
+    location: `MHDD Destro (via K15 FLIR ON su pagina STORES)`,
+    summary: `Pod di puntamento elettro-ottico/infrarosso (TV, WHT hot, BLK hot su K16 VID) con zoom digitale (x2/x4/x8 su K10/K11), stabilizzazione area/punto (K02 AREA/PT TRK), asservimento a waypoint o radar (K17 SLV WPT/RDR) e designatore laser integrato.`,
+    specs: `PBIT iniziale ~10 s, raffreddamento 5:59. Mappa gimbal in alto a destra: MASK (settore rosso posteriore ±45° coperto dal velivolo), GMBL (limite meccanico o orizzonte in A/G). Raggio di designazione al suolo fino a 150 km; laser effettivo entro ~15 NM (solo single player).`
+  },
+  {
+    id: `dass-ecm-expd`,
+    cat: `sensors`,
+    title: `DASS, ECM & Selettore EXPD (Contromisure)`,
+    code: `GUERRA ELETTRONICA · K04 DASS`,
+    keybind: `Right console: ECM switch (già su ECM allo spawn)`,
+    location: `MHDD K04 DASS · Console destra (ECM / EXPD)`,
+    summary: `Il DASS integra ricevitore d’allarme radar (RWR), lanciatore chaff/flare e jammer ECM (attivo allo spawn). Sulla mappa PA i siti SAM di missione o rilevati dal proprio RWR compaiono come anelli di minaccia (con asterisco * dopo il nome quando captati dal velivolo).`,
+    specs: `Lo switch EXPD controlla il rilascio di chaff e flare: su STOP rifiuta nuovi lanci e interrompe eventuali programmi in corso; AUTO opera come MAN.`
+  }
+];
+
+// ==================== DATA: CHECKLIST PHASES ====================
+const CHECKLIST_PHASES = [
+  {
+    id: `phase-1`,
+    shortTitle: `01 · Cold Start`,
+    title: `Fase 01 — Pre-Flight & Avviamento a Freddo (Alpha 9.3)`,
+    desc: `Procedura aggiornata alla build Alpha 9.3 (14 Dic 2026): L GEN e R GEN sono già su ON, il tettuccio parte aperto e PARK BRK è inserito. È possibile selezionare IDLE prima che l’APU raggiunga RUN.`,
+    items: [
+      {
+        id: `01-01`,
+        code: `01.01`,
+        title: `Verifica assetto spawn & visibilità console`,
+        summary: `Conferma stato di partenza Alpha 9.3 e nascondimento opzionale corpo pilota`,
+        tag: `Pre-Avviamento`,
+        keybind: `RShift+P`,
+        steps: [
+          { ctrl: `Tastiera / Vista`, action: `Premere RShift+P se necessario`, result: `Corpo pilota nascosto per accedere a console SX/DX` },
+          { ctrl: `Console SX Posteriore`, action: `Verificare leva PARK BRK`, result: `PARK BRK su ON (avanti) · Tettuccio aperto` },
+          { ctrl: `Console DX / Manetta`, action: `Verificare MASS su SAFE e manette indietro`, result: `MASS SAFE · Manette su HP SHUT · Radar già ON` }
+        ],
+        explain: `In Alpha 9.3 tutti gli spawn a freddo hanno il freno di stazionamento inserito e il tettuccio aperto. Nascondere il pilota facilita i click sui rubinetti LP e sulle console inferiori.`,
+        caveat: `Non premere il tasto I (Radar On/Off): il radar è già su ON allo spawn e premere I lo spegnerebbe.`,
+        glossaryIds: [`park-brk`, `canopy-ctrl`, `mass`]
+      },
+      {
+        id: `01-02`,
+        code: `01.02`,
+        title: `Inserimento Gang Bar Anteriore (Power & Radios)`,
+        summary: `Alimentazione DC di BATT, pompe combustibile, radio, MIDS e VOICE`,
+        tag: `Console DX`,
+        keybind: `Gang bar handle`,
+        steps: [
+          { ctrl: `Console DX · Banco Anteriore`, action: `Click SX sull’impugnatura interna della Gang Bar`, result: `Tutti i 7 switch (BATT, 2x Boost Pump, RAD1/2, MIDS, VOICE) su ON` },
+          { ctrl: `Sistema FCS`, action: `Attendere inizio test automatico`, result: `Avviato test pre-volo FCS (durata ~60 s)` }
+        ],
+        explain: `Solleva simultaneamente i sette interruttori essenziali. Con la sola batteria, in Alpha 9.3 gli schermi MHDD e l’HUD restano spenti finché non arriva alimentazione AC (Ground Power o APU).`,
+        caveat: `Se si avvia senza Ground Power (solo batteria), è normale vedere MHDD e HUD bui fino ad APU RUN (~25 s dopo APU START).`,
+        glossaryIds: [`gang-bar`, `fcs-rset`]
+      },
+      {
+        id: `01-03`,
+        code: `01.03`,
+        title: `Collegamento Ground Power (Avvio Rapido)`,
+        summary: `Alimentazione esterna immediata per accendere display e avviare subito l’INS`,
+        tag: `Opzionale / Scramble`,
+        keybind: `Menu Radio -> Ground Power`,
+        steps: [
+          { ctrl: `Menu Comms DCS`, action: `Richiedere Ground Power (External Power ON)`, result: `MHDD SX mostra PWR UP · CEN mostra PA · DX mostra ENG · UFD COMMS` },
+          { ctrl: `HUD · Sotto vetro`, action: `Verificare accensione simbologia (già ON)`, result: `Scala prua e velocità compaiono sul vetro HUD` }
+        ],
+        explain: `Il Ground Power (introdotto il 7 Dic) anticipa l’accensione di MHDD, HUD e allineamento INS senza dover aspettare i 25 secondi dell’APU. Si scollega automaticamente al decollo.`,
+        caveat: `Il Ground Power fornisce solo elettricità, non aria compressa: l’APU resta sempre necessaria per avviare i motori.`,
+        glossaryIds: [`gen-gpower`, `mhdd`, `hud-system`]
+      },
+      {
+        id: `01-04`,
+        code: `01.04`,
+        title: `Verifica Generatori & Selezione Allineamento INS`,
+        summary: `Controllo L/R GEN su ON e scelta ALGN MEMO (30 s) o NORM (90 s)`,
+        tag: `MHDD SX · PWR UP`,
+        keybind: `Bezel PWR UP (ALGN MEMO)`,
+        steps: [
+          { ctrl: `Console DX · Banco Posteriore`, action: `Controllare L GEN e R GEN (NON cliccare)`, result: `Entrambi già su ON · Nessun avviso GEN` },
+          { ctrl: `MHDD SX · PWR UP`, action: `Opzionale per scramble: premere tasto ALGN MEMO`, result: `Allineamento INS rapido (~30 s anziché ~90 s di ALGN NORM)` }
+        ],
+        explain: `In Alpha 9.3 i generatori nascono già su ON: lasciarli così consente l’entrata in linea automatica quando i motori salgono di giri senza generare avvisi di guasto.`,
+        caveat: `Part A (29 Nov) indicava di accendere manualmente i generatori; nella build attuale un click li spegnerebbe!`,
+        glossaryIds: [`gen-gpower`, `ins`, `pwr-up`]
+      },
+      {
+        id: `01-05`,
+        code: `01.05`,
+        title: `Apertura Guardie & Rubinetti Combustibile LP`,
+        summary: `Abilitazione flusso combustibile a bassa pressione per motore sinistro e destro`,
+        tag: `Console SX & DX`,
+        keybind: `LP cock guard / LP fuel cock L & R`,
+        steps: [
+          { ctrl: `Console SX · Guardia Arancione`, action: `Click SX su guardia sinistra, poi click SX su rubinetto LP`, result: `Leva sinistra su OPEN · Riga LEFT LP COCK sparisce da PWR UP` },
+          { ctrl: `Console DX · Guardia R LPO`, action: `Click SX su guardia R LPO, poi click SX su rubinetto LP`, result: `Leva destra su OPEN · Riga RIGHT LP COCK sparisce da PWR UP` }
+        ],
+        explain: `Apre l’alimentazione carburante verso i due motori EJ200. Il click sul rubinetto con guardia abbassata viene rifiutato; i bind da tastiera sollevano invece la guardia automaticamente.`,
+        caveat: `Con un rubinetto LP chiuso, la manetta non raggiunge correttamente IDLE e il motore non si avvia.`,
+        glossaryIds: [`lp-cocks`, `pwr-up`]
+      },
+      {
+        id: `01-06`,
+        code: `01.06`,
+        title: `Verifica AIR DRIVE su AUTO & Avvio APU`,
+        summary: `Generazione aria compressa per la rotazione dei motori`,
+        tag: `Console DX`,
+        keybind: `Click START / STOP APU`,
+        steps: [
+          { ctrl: `Console DX · Piastra Giallo/Nera`, action: `Controllare selettore AIR DRIVE in posizione centrale AUTO`, result: `AIR DRIVE su AUTO (se su OFF nessun motore gira)` },
+          { ctrl: `Console DX · Tasto APU`, action: `Click SX su switch START / STOP verso START`, result: `Spia RUN accesa · Messaggio APU starting -> APU RUN (~25 s)` }
+        ],
+        explain: `L’APU fornisce la pressione pneumatica agli starter dei motori e, se non si usa Ground Power, accende MHDD e HUD al raggiungimento di APU RUN.`,
+        caveat: `Lo switch START/STOP torna al centro a molla; se hai fretta (scramble), puoi passare subito allo step successivo senza attendere i 25 s.`,
+        glossaryIds: [`apu-airdrive`, `pwr-up`]
+      },
+      {
+        id: `01-07`,
+        code: `01.07`,
+        title: `Sollevamento Throttle Latch & Selezione BOTH IDLE`,
+        summary: `Avviamento sequenziale motore sinistro e poi destro (50% NL)`,
+        tag: `Manette`,
+        keybind: `LAlt+Home (tieni) + LAlt+Up`,
+        steps: [
+          { ctrl: `Manetta · Fermo`, action: `Tenere premuto THROTTLE LATCH (LAlt+Home)`, result: `Nessuna animazione visibile del fermo: mantenere premuto il tasto` },
+          { ctrl: `Manette · Entrambe`, action: `Con latch tenuto, premere BOTH THROTTLES IDLE (LAlt+Up), poi rilasciare`, result: `Motore SX parte per primo (~20 s al 50%); DX parte al 50% del SX · NL/NH su ENG` },
+          { ctrl: `APU`, action: `Attendere stabilizzazione di entrambi i motori`, result: `APU si arresta da sola 3–4 s dopo che il motore DX raggiunge IDLE` }
+        ],
+        explain: `Ogni ECU esegue un self-test di 2 secondi a terra, quindi avvia il motore sinistro e accoda automaticamente il destro al raggiungimento del 50%. In idle a terra NL si assesta tra 31–33% (o 57–61% a seconda della versione FM) e NH attorno a 64%.`,
+        caveat: `Se un motore non gira, tenere il latch, dare HP SHUT (LAlt+Down), verificare LP cock e ripetere IDLE (LAlt+Up).`,
+        glossaryIds: [`throttle-latch`, `eng-hyd-fuel`]
+      },
+      {
+        id: `01-08`,
+        code: `01.08`,
+        title: `Chiusura e Blocco del Tettuccio (Canopy)`,
+        summary: `Chiusura prima che entrambi i motori superino il 40% di giri`,
+        tag: `Sicurezza`,
+        keybind: `RCtrl+C (mantieni)`,
+        steps: [
+          { ctrl: `Switch Canopy / Keybind`, action: `Tenere premuto RCtrl+C (o click DX mantenuto sullo switch sotto bordo DX)`, result: `Tettuccio si chiude in ~7 s con suono di avviso fino al blocco` },
+          { ctrl: `MHDD SX · PWR UP`, action: `Verificare scomparsa simbolo tettuccio aperto`, result: `Simbolo OPEN scompare · Nessun avviso rosso CANOPY` }
+        ],
+        explain: `Chiudere il tettuccio mentre i motori salgono di giri evita l’attivazione dell’allarme rosso CANOPY e della voce sintetizzata al superamento del 40% RPM su entrambi i motori.`,
+        caveat: `Se parte il lampeggio degli Attention Getters, premere RShift+N o cliccare una lampada per tacitarli.`,
+        glossaryIds: [`canopy-ctrl`, `attention-getters`]
+      },
+      {
+        id: `01-09`,
+        code: `01.09`,
+        title: `CRYP SUPP, Verifica PWR UP GO & FCS RSET`,
+        summary: `Pulizia errori crypto, reset sistemi di volo, attivazione NWS e trim di decollo`,
+        tag: `MDEF + Console SX`,
+        keybind: `MISC -> CRYP SUPP · FCS RSET`,
+        steps: [
+          { ctrl: `Palpebra SX · MDEF`, action: `Premere MISC -> tasto 10 CRYP SUPP`, result: `CRYP SUPP riquadrato · Le due righe CRYP ERROR scompaiono da PWR UP` },
+          { ctrl: `MHDD SX · PWR UP`, action: `Controllare box di stato generale e messaggi DCS`, result: `Box verde GO · Messaggio DCS "FCS READY" (richiede 60 s + entrambi gli impianti HYD)` },
+          { ctrl: `Console SX · Lampada FCS`, action: `Click SX su FCS RSET (o bind dedicato)`, result: `Messaggio "FCS RSET: flight software, NWS engaged, T/O trim set" · Blocco FCS vuoto` }
+        ],
+        explain: `L’FCS richiede sia il completamento del test pre-volo (60 s) sia la pressione idraulica di entrambi i motori (>28% RPM). FCS RSET attiva il controllo fly-by-wire di volo e lo sterzo a terra.`,
+        caveat: `Se compare FCS NOGO rosso, aprire guardia TEST su pannello FCS, premere TEST, richiudere la guardia e ripremere FCS RSET.`,
+        glossaryIds: [`mdef`, `pwr-up`, `fcs-rset`]
+      }
+    ]
+  },
+  {
+    id: `phase-2`,
+    shortTitle: `02 · Taxi & Decollo`,
+    title: `Fase 02 — Controlli Pre-Taxi, Rullaggio & Decollo`,
+    desc: `Verifica delle impostazioni critiche prima di muovere il velivolo, sblocco del freno di stazionamento, gestione dello sterzo progressivo NWS e transizione automatica dei display al decollo.`,
+    items: [
+      {
+        id: `02-01`,
+        code: `02.01`,
+        title: `Controlli pre-rullaggio (HUD, Codice Laser, Luci, IFF/INS)`,
+        summary: `Verifica strumenti essenziali prima di lasciare il parcheggio`,
+        tag: `Controllo Cabina`,
+        keybind: `BARO-SET · A/S LASR CODE`,
+        steps: [
+          { ctrl: `Keypad · BARO-SET & DWP`, action: `Verificare pressione QNH in finestra MB e waypoint in DWP`, result: `Altimetro allineato · DWP mostra prossimo waypoint (no trattini)` },
+          { ctrl: `MDEF · A/S`, action: `Verificare tasto 1 LASR CODE se si impiegano armi laser`, result: `Codice laser impostato (es. 1688) coerente con pod/JTAC` },
+          { ctrl: `Console SX · Luci & MASS`, action: `Attivare luci taxi/anticollisione · Verificare MASS SAFE`, result: `Faro taxi acceso (solo con carrello esteso) · INS READY` }
+        ],
+        explain: `Controllo rapido prima del rullaggio. L’errore più frequente anche in Hot Start è dimenticare la verifica del codice laser o lasciare il parcheggio prima che l’INS termini l’allineamento.`,
+        caveat: `Se il pilota era stato nascosto con RShift+P, è possibile ripristinarlo con RShift+P prima del rullaggio.`,
+        glossaryIds: [`keypad`, `hud-system`, `ins`]
+      },
+      {
+        id: `02-02`,
+        code: `02.02`,
+        title: `Disinserimento Freno di Stazionamento (PARK BRK OFF)`,
+        summary: `Sblocco freni per iniziare il rullaggio`,
+        tag: `Console SX Post.`,
+        keybind: `LAlt+P`,
+        steps: [
+          { ctrl: `Console SX Post. · PARK BRK`, action: `Click DX sulla leva (oppure premere LAlt+P)`, result: `Leva indietro su OFF · Messaggio DCS "PARK BRK OFF"` }
+        ],
+        explain: `Sia nello spawn a freddo che nello spawn a caldo (Hot Start), la leva parte inserita su ON. Con motori al minimo e freno disinserito il suono motore resta attivo correttamente.`,
+        caveat: `Se si decolla da uno spawn Hot Start, tenere premuti i freni alle ruote (W) prima di togliere PARK BRK.`,
+        glossaryIds: [`park-brk`]
+      },
+      {
+        id: `02-03`,
+        code: `02.03`,
+        title: `Rullaggio & Controllo Sterzo Ruotino (NWS)`,
+        summary: `Impiego freni differenziali e riduzione automatica angolo NWS con la velocità`,
+        tag: `Taxi`,
+        keybind: `W (Freni) / Pedaliera`,
+        steps: [
+          { ctrl: `Pedaliera / Freni`, action: `Regolare spinta con manette e virare con timone/freni`, result: `Sterzo ruotino ~43° a passo d’uomo, scende a ~25° a 30 nodi` }
+        ],
+        explain: `L’NWS scala automaticamente la propria autorità al crescere della velocità al suolo per evitare ribaltamenti o sovrasterzi in pista.`,
+        caveat: `In caso di mancata risposta dello sterzo, verificare di aver premuto FCS RSET e di avere entrambi i motori accesi.`,
+        glossaryIds: [`gear-nws`, `fcs-rset`]
+      },
+      {
+        id: `02-04`,
+        code: `02.04`,
+        title: `Allineamento Pista & Corsa di Decollo`,
+        summary: `Accelerazione con manette avanzate e riduzione sensibilità NWS sopra i 60 kt`,
+        tag: `Decollo`,
+        keybind: `Thrust Left / Right`,
+        steps: [
+          { ctrl: `Manette`, action: `Allinearsi sulla centerline e avanzare entrambe le manette (Dry o Reheat)`, result: `Velocità indicata sale nell’anello HUD · Caret energia verso l’alto` },
+          { ctrl: `Pedaliera (> 60 kt)`, action: `Applicare correzioni di direzione molto leggere`, result: `Da 60 nodi l’autorità NWS si riduce a ~10° fino alla rotazione` }
+        ],
+        explain: `Superati i 60 nodi il controllo direzionale passa gradualmente dalle ruote alle superfici aerodinamiche. Tenere i movimenti di pedaliera minimi e progressivi.`,
+        caveat: `Se compare "SYN FCS: no stick heard yet" durante la corsa di decollo, gli assi Pitch (FCS) e Roll (FCS) non sono stati assegnati nei comandi DCS.`,
+        glossaryIds: [`gear-nws`, `fcs-trim`]
+      },
+      {
+        id: `02-05`,
+        code: `02.05`,
+        title: `Rotazione, Salita Positiva & Retrazione Carrello`,
+        summary: `Stacco dal suolo e passaggio automatico dei display al formato volo NAV`,
+        tag: `Airborne`,
+        keybind: `G (Landing Gear Up/Down)`,
+        steps: [
+          { ctrl: `Cloche · Pitch`, action: `Tirare dolcemente per la rotazione e stabilire salita positiva`, result: `Vettore volo positivo · Ground Power (se usato) si scollega allo stacco` },
+          { ctrl: `Pannello SX / Keybind`, action: `Premere G (o cliccare leva carrello su UP)`, result: `Leva carrello su · Display cambiano da soli: SX = ATK, CEN = PA, DX = ELEV` },
+          { ctrl: `Radar`, action: `Attendere completamento warm-up post-decollo`, result: `Il radar inizia a trasmettere trascorsi 280 s da BATT ON` }
+        ],
+        explain: `La retrazione del carrello segnala all’avionica il passaggio alla fase di crociera/navigazione: i tre MHDD passano dai formati di terra (PWR UP / ENG) a quelli tattici in volo (ATK / PA / ELEV).`,
+        caveat: `La leva del carrello non può essere portata su UP mentre il velivolo è ancora con peso sulle ruote.`,
+        glossaryIds: [`gear-nws`, `mhdd`, `atk-elev`]
+      }
+    ]
+  },
+  {
+    id: `phase-3`,
+    shortTitle: `03 · Volo & Autopilot`,
+    title: `Fase 03 — Volo Base, Gestione Trim, HUD & Autopilot`,
+    desc: `Comportamento del sistema fly-by-wire (FCS) sopra e sotto i 186 nodi, personalizzazione della simbologia HUD, gestione dell’autothrottle con manette indipendenti e recupero d’emergenza AUTO RCVR.`,
+    items: [
+      {
+        id: `03-01`,
+        code: `03.01`,
+        title: `Gestione Trim in Volo (< 186 kt vs > 186 kt) & Reset`,
+        summary: `Comprendere l’auto-trim 1G dell’FCS ad alta velocità`,
+        tag: `Flight Control`,
+        keybind: `LCtrl+T (Trim: reset)`,
+        steps: [
+          { ctrl: `Trim Beccheggio (< 186 kt)`, action: `Agire su Trim Nose Up/Down sotto 186 KIAS`, result: `Modifica il G mantenuto a cloche libera (fino a ±0.5 G) fino a cancellazione` },
+          { ctrl: `Trim Beccheggio (> 186 kt)`, action: `Accelerare oltre 186 KIAS`, result: `Il trim di beccheggio sfuma in 2 s: l’FCS mantiene automaticamente 1 G` },
+          { ctrl: `Tastiera / HOTAS`, action: `Premere LCtrl+T per azzerare tutti i trim`, result: `Rollio, imbardata e beccheggio tornano al neutro in 2 secondi` }
+        ],
+        explain: `Sopra i 186 nodi il Typhoon è progettato per volare "1 G hands-off", quindi non richiede trim di beccheggio. Rollio e imbardata restano invece trimmabili a qualsiasi velocità.`,
+        caveat: `A terra al minimo il trim si muove, ma appena si dà un po’ di manetta tutti i trim rientrano automaticamente al neutro in 2 secondi.`,
+        glossaryIds: [`fcs-trim`]
+      },
+      {
+        id: `03-02`,
+        code: `03.02`,
+        title: `Configurazione Pannello HUD (LOCK/VV, DCLT, FLIR)`,
+        summary: `Adattamento della simbologia proiettata e della presentazione FLIR`,
+        tag: `Pannello HUD`,
+        keybind: `RAlt+D (DCLT) · Click Pannello HUD`,
+        steps: [
+          { ctrl: `Tasto LOCK / VV`, action: `Premere per alternare cerchio fisso (LOCK) e vettore volo (VV)`, result: `In LOCK compare un gambo verticale; DEP / trim regolano l’altezza di 0.1°` },
+          { ctrl: `Tasto DCLT / RAlt+D`, action: `Ciclare NOR -> MAX -> NOR -> MIN`, result: `MAX rimuove il massimo dettaglio (nasconde anche l’orologio a sinistra)` },
+          { ctrl: `Tasti GS/M & BARO/RAD`, action: `Scegliere Mach o GS e fonte quota (Baro, Radar R, Both)`, result: `Sopra M 0.90 l’HUD dà temporaneamente priorità a Mach` },
+          { ctrl: `Tasto FLIR + Rotelle`, action: `Attivare FLIR HUD e regolare BAL / BRT / DEP`, result: `Immagine infrarossa sul vetro HUD; BAL bilancia simboli e video` }
+        ],
+        explain: `Permette di ottimizzare la leggibilità dell’HUD in crociera, combattimento o bassa quota. In modalità VV, la rotella DEP sposta verticalmente l’immagine FLIR (±1.5°).`,
+        caveat: `Sul mare luminoso di giorno, l’HUD FLIR verde può avere basso contrasto: usare il tasto T/C sul piedistallo per passare al bianco o ridurre BAL.`,
+        glossaryIds: [`hud-system`]
+      },
+      {
+        id: `03-03`,
+        code: `03.03`,
+        title: `Autopilot & Autothrottle (Gestione Manette Split)`,
+        summary: `Uso dei modi automatici e vincoli di allineamento manette`,
+        tag: `Autopilot`,
+        keybind: `Pannello Autopilot / Glareshield`,
+        steps: [
+          { ctrl: `Manette SX & DX`, action: `Allineare entrambe le manette entro 20 mm di scarto`, result: `Ingaggio Autothrottle consentito (se split > 20 mm l’ingaggio è rifiutato)` },
+          { ctrl: `Modi Autopilot`, action: `Selezionare i modi di mantenimento quota/rotta disponibili`, result: `Nota: i tasti ATK e APP dell’autopilot rifiutano con messaggio "NOT AVAILABLE"` }
+        ],
+        explain: `Le due manette in cabina si muovono indipendentemente. Se durante l’autothrottle vengono separate di oltre 20 mm per più di 0.3 s, l’autothrottle si disinserisce automaticamente per sicurezza.`,
+        caveat: `Al contatto con la pista (atterraggio) sia autopilot che autothrottle si disinseriscono automaticamente.`,
+        glossaryIds: [`throttle-latch`, `fcs-trim`]
+      },
+      {
+        id: `03-04`,
+        code: `03.04`,
+        title: `Recupero Automatico d’Assetto (AUTO RCVR / DRF)`,
+        summary: `Comando protetto per uscire da assetti critici o disorientamento`,
+        tag: `Emergenza / DRF`,
+        keybind: `Auto recovery (DRF): engage / cancel`,
+        steps: [
+          { ctrl: `Piedistallo · Guardia AUTO RCVR`, action: `Aprire la guardia di protezione sul piedistallo centrale`, result: `Pulsante AUTO RCVR accessibile` },
+          { ctrl: `Pulsante AUTO RCVR`, action: `Premere il pulsante (o bind engage)`, result: `Il velivolo recupera automaticamente · MHDD CEN mostra HUD semplificato` }
+        ],
+        explain: `Funzione di sicurezza progettata per recuperare automaticamente il velivolo da picchiate o assetti inusuali. Terminato il recupero, il display centrale torna al formato precedente.`,
+        caveat: `I parametri di recupero (G, angolo di salita) sono valori preliminari della build corrente.`,
+        glossaryIds: [`auto-rcvr`, `mhdd`]
+      }
+    ]
+  },
+  {
+    id: `phase-4`,
+    shortTitle: `04 · Navigazione & PA`,
+    title: `Fase 04 — Navigazione, Mappa PA, Waypoint & HSI`,
+    desc: `Gestione del piano di volo tramite Keypad e palpebra MDEF NAV, avanzamento o ritorno su waypoint, inserimento manuale di nuovi punti e lettura degli overlay tattici sulla PA.`,
+    items: [
+      {
+        id: `04-01`,
+        code: `04.01`,
+        title: `Avanzamento, Ritorno & Pausa Rotta (CHD / HOLD)`,
+        summary: `Controllo del waypoint attivo su DWP, MDEF NAV e HUD`,
+        tag: `Keypad + NAV`,
+        keybind: `CHD (Keypad) · MDEF NAV`,
+        steps: [
+          { ctrl: `Keypad · Finestra DWP`, action: `Leggere numero superiore (destinazione) e inferiore (successivo)`, result: `HUD mostra blocco WPT (numero, TTG, bearing/range, GS) e steering cup` },
+          { ctrl: `Keypad · Tasto CHD`, action: `Premere CHD per avanzare al waypoint successivo`, result: `Numero DWP e gamba attiva su PA avanzano (sull’ultimo punto resta fermo)` },
+          { ctrl: `Palpebra SX · MDEF NAV`, action: `Premere NAV -> key 9 CHD Wnnn per tornare indietro; key 10 STR/HOLD per pausa`, result: `In HOLD il primo CHD riprende la rotta sul punto corrente; il secondo avanza` }
+        ],
+        explain: `Il tasto fisico CHD permette di scorrere rapidamente la rotta. Il ritorno al punto precedente è disponibile tramite il tasto 9 del set MDEF NAV (scompare se non esiste un punto precedente).`,
+        caveat: `Se si naviga verso un mark o un punto manuale, il numero nel blocco HUD può continuare a mostrare il numero del waypoint di missione mentre la riga del Keypad è corretta.`,
+        glossaryIds: [`keypad`, `mdef`, `pa-hsi`]
+      },
+      {
+        id: `04-02`,
+        code: `04.02`,
+        title: `Selezione Waypoint sulla Mappa PA con X-Y Marker`,
+        summary: `Impostazione diretta della destinazione puntando la croce del waypoint sulla PA`,
+        tag: `MHDD CEN · PA`,
+        keybind: `X-Y Slew + Insert`,
+        steps: [
+          { ctrl: `Manetta · X-Y Slew`, action: `Portare il cursore X-Y sull’MHDD centrale (PA) sopra la croce del WP`, result: `Cursore centrato sul waypoint (fare zoom IN se vicino a tracce radar/MIDS)` },
+          { ctrl: `Manetta · Insert`, action: `Eseguire due pressioni brevi (< 1 s) sul pulsante Insert`, result: `La destinazione passa a quel waypoint · DWP e steering cup si aggiornano` }
+        ],
+        explain: `Metodo visivo per saltare a qualsiasi punto della rotta senza scorrere tutti i waypoint con CHD. Se è presente una traccia radar/MIDS più vicina del waypoint, il cursore aggancerà la traccia (aprendo il box TRK).`,
+        caveat: `Su PA, una pressione Insert sulla Ground Speed o sul simbolo anticipo/ritardo ne abilita/disabilita la visualizzazione.`,
+        glossaryIds: [`xy-controller`, `pa-hsi`]
+      },
+      {
+        id: `04-03`,
+        code: `04.03`,
+        title: `Inserimento Manuale di un Waypoint (Keypad SWP)`,
+        summary: `Creazione di un nuovo punto (RTE, OVFL, CAP, TGT) tramite latitudine/longitudine`,
+        tag: `Keypad · SWP`,
+        keybind: `Click su SWP, DEK 0–9, ENT`,
+        steps: [
+          { ctrl: `Keypad · Tasto SWP`, action: `Premere SWP per aprire NEW WP · Premere ENT (o digitare es. 060 + ENT)`, result: `Selezionato numero waypoint libero` },
+          { ctrl: `Keypad · DEK`, action: `Inserire LAT (DDMMSSs + ENT) poi LON (selezionare W/S se occorre, DDDMMSSs + ENT)`, result: `Es. 51°28'12.3"N 001°04'05.6"W -> 5128123 ENT, W, 00104056 ENT` },
+          { ctrl: `Keypad · ALT & TYPE`, action: `Inserire quota in piedi + ENT · Scegliere 1 RTE, 2 OVFL, 3 CAP, 4 TGT, F o L`, result: `Premere ENT su TYPE per salvare (per CAP inserire leg NM, prua, L/R, kt)` }
+        ],
+        explain: `Consente di inserire coordinate ricevute via radio o JTAC direttamente in volo. Le decime di secondo vanno incluse con gli zeri iniziali; dopo il salvataggio il punto è utilizzabile nelle rotte manuali (EDIT RTE).`,
+        caveat: `Non sono ancora implementati i tasti lettera/GEOREF sul keypad, il trascinamento diretto su PA e la modifica destinazione mentre si è in HOLD.`,
+        glossaryIds: [`keypad`, `mdef`]
+      },
+      {
+        id: `04-04`,
+        code: `04.04`,
+        title: `Consultazione HSI, Lista WPT & Rotta Manuale`,
+        summary: `Passaggio tra mappa PA, rosa bussola HSI ed elenco waypoint WPT`,
+        tag: `MHDD CEN & DX`,
+        keybind: `K09 HSI · MDEF NAV`,
+        steps: [
+          { ctrl: `MHDD CEN · K09`, action: `Premere K09 HSI sulla mappa PA`, result: `Compaiono rosa bussola rotante, BRG e RNG in NM · K09 torna alla PA` },
+          { ctrl: `Bezel HSI · Manopole`, action: `Trascinare manopola inf. SX (heading marker) o DX (course)`, result: `Bug di prua e rotta desiderata aggiornati` },
+          { ctrl: `MDEF NAV · Key 1 & 6`, action: `Usare key 1 ROUTE AUTO/MAN e key 6 EDIT RTE (apre WPT su DX)`, result: `AUTO segue il piano di missione · MAN segue la rotta costruita in EDIT RTE` }
+        ],
+        explain: `L’HSI offre una lettura classica immediata di prua, rilevamento (BRG) e distanza (RNG) verso il waypoint o il TACAN selezionato.`,
+        caveat: `Se su PA non compare alcuna rotta e WPT mostra NO WAYPOINTS, verificare che nel Mission Editor il Typhoon sia l’unità Player con almeno 2 waypoint.`,
+        glossaryIds: [`pa-hsi`, `mdef`]
+      },
+      {
+        id: `04-05`,
+        code: `04.05`,
+        title: `Lettura Overlay Tattici su PA (Tanker & Anelli SAM)`,
+        summary: `Interpretazione delle minacce e delle piste di rifornimento disegnate sulla mappa`,
+        tag: `SA / Mappa PA`,
+        keybind: `MHDD CEN (PA)`,
+        steps: [
+          { ctrl: `MHDD CEN · PA`, action: `Osservare linee ciano con barre terminali`, result: `Indicano tracce Tanker con nominativo, quota e canale TACAN` },
+          { ctrl: `MHDD CEN · PA`, action: `Osservare cerchi SAM sul terreno`, result: `Provengono dal file di missione o dall’RWR (con * dopo il nome se uditi)` }
+        ],
+        explain: `Gli overlay forniscono consapevolezza situazionale immediata su zone di ingaggio SAM e circuiti delle aerocisterne senza dover consultare mappe esterne.`,
+        caveat: `Un sito SAM rilevato solo da AWACS o gregario non genera l’anello sulla PA: serve che sia nel file missione (non hidden/late) o rilevato dal proprio RWR.`,
+        glossaryIds: [`pa-hsi`, `dass-ecm-expd`, `tacan`]
+      }
+    ]
+  },
+  {
+    id: `phase-5`,
+    shortTitle: `05 · Aria-Aria`,
+    title: `Fase 05 — Combattimento Aria-Aria (Radar, IR, BVR & Cannone)`,
+    desc: `Impiego del radar ATK/ELEV, della doppia catena di sicurezza armamento (MASS + Late Arm) e dei sistemi d’arma aria-aria (ASRAAM/AIM-9M/IRIS-T, Meteor/AIM-120C, Mauser BK-27 e APKWS anti-drone).`,
+    items: [
+      {
+        id: `05-01`,
+        code: `05.01`,
+        title: `Scansione & Aggancio Radar (ATK / ELEV / Lock)`,
+        summary: `Identificazione tracce fuse con MIDS e lock del bersaglio`,
+        tag: `Radar A/A`,
+        keybind: `X-Y Slew + Enter / Backspace`,
+        steps: [
+          { ctrl: `MHDD SX (ATK) & DX (ELEV)`, action: `Verificare tracce (quadrato ambra = sconosciuto; disco verde = amico)`, result: `Contorno bianco = traccia nostro radar · Barretta sopra = fuso con MIDS` },
+          { ctrl: `Manetta · X-Y Slew`, action: `Avvicinare il cursore alla traccia desiderata`, result: `In alto/basso sul cursore compaiono le quote coperte in migliaia di ft` },
+          { ctrl: `Cloche · Lock / Break Lock`, action: `Premere Enter per agganciare (premere di nuovo o Backspace per sbloccare)`, result: `4 tratti diagonali bianchi sulla traccia · Dati dettagliati nel footer SX di ATK` }
+        ],
+        explain: `Il radar è attivo allo spawn e inizia a trasmettere dopo 280 s da BATT ON in volo. Il footer inferiore sinistro di ATK mostra lettera traccia, dimensione (SMALL/LARGE/HELO), GS, prua e distanza in NM.`,
+        caveat: `In multiplayer, se il server ha "Allow Object Export" disattivato, la pagina radar avvisa che l’esportazione oggetti è bloccata dall’host.`,
+        glossaryIds: [`atk-elev`, `xy-controller`, `mids-link16`]
+      },
+      {
+        id: `05-02`,
+        code: `05.02`,
+        title: `Armamento Catena Sicurezza (MASS LIVE + Late Arm ARM)`,
+        summary: `Attivazione dei due livelli di sicurezza prima di qualsiasi fuoco A/A`,
+        tag: `Sicurezza Armi`,
+        keybind: `LAlt+M (2x) · LCtrl+L`,
+        steps: [
+          { ctrl: `Console DX · MASS (1 di 2)`, action: `Premere LAlt+M due volte: SAFE -> STBY -> LIVE`, result: `Su STORES compare MASS STBY poi MASS LIVE in alto a destra` },
+          { ctrl: `Cloche · Late Arm (2 di 2)`, action: `Premere LCtrl+L per portare il selettore su ARM`, result: `Grilletto (trigger) abilitato in volo (a terra non spara nulla)` }
+        ],
+        explain: `Il Typhoon impiega due sicurezze distinte: il MASS (arm 1 di 2) sulla console destra e il Late Arm Slider (arm 2 di 2) sulla cloche. Entrambi devono essere armati per far partire missili o cannone.`,
+        caveat: `Se un selettore fisico HOTAS non corrisponde allo stato in cabina e sull’HUD resta LATE ARM, portarlo su OFF e di nuovo su ON.`,
+        glossaryIds: [`mass`, `late-arm`]
+      },
+      {
+        id: `05-03`,
+        code: `05.03`,
+        title: `Impiego Missili IR (ASRAAM / AIM-9M / IRIS-T)`,
+        summary: `Selezione classe SRAAM, acquisizione seeker e tiro`,
+        tag: `IR Short-Range`,
+        keybind: `RShift+1 · Space`,
+        steps: [
+          { ctrl: `Cloche / STORES`, action: `Premere RShift+1 (o K16 SRAM su STORES)`, result: `HUD mostra pagina missile con nome reale (ASRAAM/AIM-9M/IRIS-T) riquadrato` },
+          { ctrl: `HUD · Seeker`, action: `Portare il muso verso il bersaglio (lock radar opzionale per range/chiusura)`, result: `Rombo tratteggiato = ricerca · Esagono chiuso = bersaglio acquisito · IN RNG` },
+          { ctrl: `Cloche · Trigger`, action: `Premere Space una volta dentro l’inviluppo di tiro`, result: `Parte un missile a pressione · Il successivo resta selezionato` }
+        ],
+        explain: `ASRAAM e AIM-9M (e IRIS-T sui Typhoon partner) vengono montati sui piloni esterni 2 e 12 e possono essere lanciati anche in solo boresight senza lock radar.`,
+        caveat: `Se non ci sono missili IR a bordo, K16 è vuoto e RShift+1 seleziona il conteggio 0 lasciando invariato l’HUD.`,
+        glossaryIds: [`sraam`, `stores-page`]
+      },
+      {
+        id: `05-04`,
+        code: `05.04`,
+        title: `Impiego Missili Radar BVR (Meteor & AIM-120C)`,
+        summary: `Selezione MRM, attesa handover radar e lancio`,
+        tag: `BVR Radar`,
+        keybind: `RShift+6 · Space`,
+        steps: [
+          { ctrl: `Radar ATK`, action: `Agganciare il bersaglio ostile con Enter`, result: `Traccia bloccata con distanza e velocità di chiusura sull’HUD` },
+          { ctrl: `Cloche · MRM`, action: `Premere RShift+6 (1a pressione: Meteor · 2a pressione: AIM-120C)`, result: `HUD e STORES indicano il tipo selezionato e i colpi residui` },
+          { ctrl: `Cloche · Trigger`, action: `Premere Space e mantenere il lock se compare RADAR WAIT`, result: `Il missile parte appena DCS conferma l’handover del bersaglio` }
+        ],
+        explain: `Dalla v1.0.7 il comando di tiro attende automaticamente che DCS completi l’aggancio interno prima di far partire il Meteor o l’AMRAAM, evitando rifiuti istantanei "NO TGT".`,
+        caveat: `Non interrompere il lock radar finché l’eventuale dicitura RADAR WAIT non scompare e il conteggio missili non scende.`,
+        glossaryIds: [`mrm`, `atk-elev`]
+      },
+      {
+        id: `05-05`,
+        code: `05.05`,
+        title: `Impiego Cannone Aria-Aria (Mauser BK-27)`,
+        summary: `Selezione gun sight e sparo con grilletto`,
+        tag: `Dogfight`,
+        keybind: `RShift+2 · Space`,
+        steps: [
+          { ctrl: `Cloche / STORES`, action: `Premere RShift+2 (o K05 GUN su STORES)`, result: `HUD passa al mirino cannone A/A con indicazione distanza (NM / ft)` },
+          { ctrl: `Cloche · Trigger`, action: `Con MASS LIVE e Late Arm ARM, premere e tenere Space in portata`, result: `Il cannone Mauser da 27 mm fa fuoco · Opzionale gun director bind` }
+        ],
+        explain: `Premere RShift+2 prima di aprire il fuoco in modalità cannone (in alternativa il tasto step cicla tra SRAAM, MRM e GUN saltando i missili assenti).`,
+        caveat: `Per passare dal cannone A/A all’uso aria-suolo, usare K05 su STORES; in A/G il tasto RAlt+Space non spara col cannone.`,
+        glossaryIds: [`gun-bk27`, `late-arm`]
+      },
+      {
+        id: `05-06`,
+        code: `05.06`,
+        title: `Impiego APKWS Aria-Aria (Anti-Drone)`,
+        summary: `Abbattimento droni con razzi laser assistiti da radar e pod`,
+        tag: `APKWS A/A`,
+        keybind: `Enter (Lock) · RShift+A/F · Space`,
+        steps: [
+          { ctrl: `Radar & Pod FLIR`, action: `Selezionare APKWS, agganciare il drone con il radar (Enter)`, result: `Il laser segue automaticamente la traccia radar agganciata` },
+          { ctrl: `Laser`, action: `Armare e accendere il laser (RShift+A poi RShift+F)`, result: `Spia LASE attiva · HUD mostra IN RANGE da 1 a 8 km sul bersaglio bloccato` },
+          { ctrl: `Cloche · Trigger`, action: `Puntare il muso in leggera picchiata (~3 km) con MASS LIVE & Late Arm ARM, premere Space`, result: `Parte 1 razzo APKWS a pressione (NO TGT/NO LASER indicano mancanza lock o laser)` }
+        ],
+        explain: `Dalla Alpha 9.7 l’indicatore IN RANGE per APKWS contro droni misura direttamente la distanza al bersaglio agganciato dal radar tra 1 e 8 km.`,
+        caveat: `Il razzo vede lo spot laser solo se lanciato quasi dritto lungo la linea di mira; un tiro livellato da alta quota può sfilare oltre.`,
+        glossaryIds: [`apkws`, `flir-pod`]
+      }
+    ]
+  },
+  {
+    id: `phase-6`,
+    shortTitle: `06 · Aria-Suolo`,
+    title: `Fase 06 — Attacco Aria-Suolo (Paveway IV, FLIR, APKWS & Storm Shadow)`,
+    desc: `Sequenza completa di selezione armamento A/G, gestione del Targeting Pod FLIR, sgancio Paveway IV in AUTO (CCRP) o CCIP con guida laser, impiego razzi APKWS e missili Storm Shadow.`,
+    items: [
+      {
+        id: `06-01`,
+        code: `06.01`,
+        title: `MASS STBY & Selezione Bomba Paveway IV (PWIV)`,
+        summary: `Apertura automatica pagina STORES e attivazione pagina HUD A/G`,
+        tag: `STORES · A/G`,
+        keybind: `LAlt+M · RShift+3`,
+        steps: [
+          { ctrl: `Console DX · MASS`, action: `Premere LAlt+M una volta (da SAFE a STBY)`, result: `MHDD DX passa automaticamente a STORES con MASS STBY in alto a DX` },
+          { ctrl: `STORES / Keybind`, action: `Premere K02 PWIV (o RShift+3)`, result: `PWIV riquadrato · WPN PWIV n in basso a SX · HUD passa a pagina A/G` }
+        ],
+        explain: `Mettere MASS su STBY sveglia il sistema d’arma senza rendere possibile lo sgancio accidentale. La selezione di PWIV abilita anche K06 NO WPN per riporre l’arma a fine attacco.`,
+        caveat: `Per scorrere ad altre classi A/G imbarcate (es. Storm Shadow), usare RShift+5 (A/G store: next class).`,
+        glossaryIds: [`mass`, `stores-page`, `pwiv`]
+      },
+      {
+        id: `06-02`,
+        code: `06.02`,
+        title: `Verifica Modalità Sgancio: AUTO (CCRP) o CCIP`,
+        summary: `Selezione della modalità balistica sull’HUD`,
+        tag: `HUD A/G`,
+        keybind: `RAlt+B`,
+        steps: [
+          { ctrl: `HUD · Alto/Centro`, action: `Verificare che l’HUD indichi AUTO (altrimenti premere RAlt+B)`, result: `L’HUD conserva l’ultimo modo scelto (AUTO o CCIP) · RAlt+B li alterna` }
+        ],
+        explain: `In AUTO (chiamato CCRP nei controlli DCS), si tiene premuto il rilascio e il computer sgancia automaticamente al momento esatto. In CCIP la bomba parte all’istante alla pressione sulla croce al suolo.`,
+        caveat: `Lo sgancio è rifiutato se l’HUD non è né in AUTO né in CCIP. Uno sgancio in CCIP aggiorna anche il punto GPS della PWIV.`,
+        glossaryIds: [`pwiv`, `hud-system`]
+      },
+      {
+        id: `06-03`,
+        code: `06.03`,
+        title: `Accensione Pod FLIR, Slew & Inseguimento (PT TRK)`,
+        summary: `Alimentazione targeting pod, asservimento al waypoint e ricerca bersaglio`,
+        tag: `MHDD DX · FLIR`,
+        keybind: `K15 FLIR ON · X-Y Slew`,
+        steps: [
+          { ctrl: `MHDD DX · STORES`, action: `Premere K15 FLIR ON`, result: `Video pod sostituisce STORES · PBIT per ~10 s poi immagine (COOL 5:59)` },
+          { ctrl: `Pod · K17 & Slew`, action: `Verificare K17 SLV WPT (punta al waypoint) e muovere con X-Y Slew`, result: `K10/K11 Zoom (x2/x4/x8) · K16 VID cicla TV/WHT/BLK · K02 PT TRK aggancia unità` }
+        ],
+        explain: `Il pod mostra l’orientamento rispetto al muso (AZ), la mappa gimbal in alto a destra e la pallina assetto in basso a sinistra. PT TRK consente di seguire veicoli in movimento.`,
+        caveat: `Se compare MASK (settore rosso posteriore ±45°) o GMBL (limite verticale/orizzonte A/G), il pod non può vedere o illuminare il bersaglio.`,
+        glossaryIds: [`flir-pod`, `xy-controller`]
+      },
+      {
+        id: `06-04`,
+        code: `06.04`,
+        title: `Designazione (DSG), Rilascio PWIV & Lasing Terminale`,
+        summary: `Blocco coordinate bersaglio, sgancio in AUTO e guida laser fino all’impatto`,
+        tag: `Attacco PWIV`,
+        keybind: `RShift+D · LAlt+M · RAlt+Space · RShift+A/F`,
+        steps: [
+          { ctrl: `Pod · K12 / Keybind`, action: `Premere K12 DSG (o RShift+D) sul bersaglio`, result: `K12 mostra UNDO · Compare DESIG · Punto GPS passato alla bomba` },
+          { ctrl: `Console DX · MASS`, action: `Premere LAlt+M per passare a MASS LIVE`, result: `Velivolo pronto al rilascio (controllare TTR in basso a SX su FLIR)` },
+          { ctrl: `Cloche · Release`, action: `Volare sulla linea di guida AUTO (≤440 KIAS, ali livellate) e TENERE RAlt+Space`, result: `A REL sull’HUD la bomba si sgancia da sola · Conteggio PWIV cala di 1` },
+          { ctrl: `Laser · ARM & FIRE`, action: `Allo sgancio armare (RShift+A) e attivare laser (RShift+F / K14)`, result: `Targhetta gialla LASE + range D..L · Mantenere pod fuori da MASK fino a impatto, poi RShift+F off` }
+        ],
+        explain: `In AUTO il rilascio anticipato di RAlt+Space prima di REL annulla la richiesta di sgancio: occorre mantenere premuto fino al distacco. La Paveway IV usa GPS all’inizio e intercetta lo spot laser nella fase finale.`,
+        caveat: `L’illuminazione laser funziona solo in Single Player nella build corrente. A fine attacco premere K14 per spegnere il laser e K12 UNDO per pulire la designazione.`,
+        glossaryIds: [`pwiv`, `flir-pod`, `mass`]
+      },
+      {
+        id: `06-05`,
+        code: `06.05`,
+        title: `Impiego Razzi Guidati Laser APKWS (A/G)`,
+        summary: `Selezione pod LAU-131 su STORES, designazione laser e lancio singolo`,
+        tag: `APKWS A/G`,
+        keybind: `Backspace · K11 · RShift+D/F · RAlt+Space`,
+        steps: [
+          { ctrl: `Radar & STORES`, action: `Premere Backspace se un aereo è agganciato · MASS STBY -> K11 APK/WS`, result: `Selezionato pod APKWS senza interferenze radar` },
+          { ctrl: `Pod FLIR`, action: `K15 FLIR ON -> K12 DSG sul target -> K14 LASR/STBY per accendere laser`, result: `DESIG attivo · LASR/ON con targhetta gialla LASE` },
+          { ctrl: `Release`, action: `Portare MASS su LIVE, attendere IN RNG e dare un tap su RAlt+Space`, result: `Parte 1 razzo a pressione · A fine passaggio spegnere K14 e premere K12 UNDO` }
+        ],
+        explain: `Impiego aria-suolo dei razzi da 70 mm a guida laser. A differenza dell’impiego anti-drone A/A, qui il lancio avviene con il pulsante di rilascio A/G (RAlt+Space).`,
+        caveat: `Se compare NO TGT, verificare che la designazione DSG sul pod sia attiva prima di premere RAlt+Space.`,
+        glossaryIds: [`apkws`, `flir-pod`]
+      },
+      {
+        id: `06-06`,
+        code: `06.06`,
+        title: `Lancio Storm Shadow & Messa in Sicurezza Post-Attacco`,
+        summary: `Inviluppo fino a Mach 0.95 e ritorno a MASS SAFE / NO WPN`,
+        tag: `Storm Shadow + Safe`,
+        keybind: `RShift+5 · RAlt+Space · LCtrl+M · RShift+0`,
+        steps: [
+          { ctrl: `STORES / Keybind`, action: `Selezionare Storm Shadow (RShift+5), designare waypoint/target GPS, MASS LIVE`, result: `Verifica assenza messaggi rifiuto (SS TOO FAST/HIGH/BANK, NO GPS, TOO SOON)` },
+          { ctrl: `Cloche · Release`, action: `Entro Mach 0.95 premere RAlt+Space (nuova pressione distinta se si arrivava da PWIV)`, result: `Il missile si separa pulito dalle stazioni 4/10, apre le ali e vira in rotta` },
+          { ctrl: `Post-Attacco`, action: `MASS giù 2 volte (LCtrl+M -> SAFE) · K06 NO WPN (o RShift+0)`, result: `STORES torna su DX al primo LCtrl+M · NO WPN riporta l’HUD in modalità NAV` }
+        ],
+        explain: `Nella v1.0.7 il limite di rilascio dello Storm Shadow è stato elevato a Mach 0.95 e il countdown della pagina pod non interferisce più con PWIV. A fine ingaggio mettere sempre MASS SAFE e deselezionare l’arma.`,
+        caveat: `Mantenere RAlt+Space premuto da un precedente sgancio PWIV non trasferisce il comando allo Storm Shadow: rilasciare e ripremere.`,
+        glossaryIds: [`storm-shadow`, `mass`, `stores-page`]
+      }
+    ]
+  },
+  {
+    id: `phase-7`,
+    shortTitle: `07 · Radio, MIDS & TACAN`,
+    title: `Fase 07 — Comunicazioni Radio, MIDS (Link 16) & TACAN`,
+    desc: `Cambio canali su UFD, sintonizzazione manuale/preset tramite Keypad, guardia 243.000, gestione reti Link 16 (MIDS) e ricezione TACAN da terra, navi e aerocisterne.`,
+    items: [
+      {
+        id: `07-01`,
+        code: `07.01`,
+        title: `Gestione Canali RAD 1 / RAD 2 & Guardia 243.000`,
+        summary: `Uso dell’Up-Front Display e delle manopole radio`,
+        tag: `UFD · COMMS`,
+        keybind: `Comms switch fwd/aft · UFD L1–L3 / R1–R3`,
+        steps: [
+          { ctrl: `UFD · Tasti SX & DX`, action: `Premere L1 (RAD1) o L2 (RAD2) · Usare R1/R2 per cambiare canale (1–24, M)`, result: `Canale attivo visibile anche nelle finestre RAD 1 / RAD 2 sotto l’UFD` },
+          { ctrl: `UFD · Tasto R3`, action: `Premere R3 GRDU/GRDV per ciclare guardia UHF, VHF o OFF`, result: `La riga guardia attiva viene sottolineata su UFD` },
+          { ctrl: `Manopola Radio`, action: `Tirare la manopola (Pull/Push) per canale G di emergenza`, result: `Radio forzata su 243.000 MHz (canale G) finché non si ripreme dentro` }
+        ],
+        explain: `I due apparati radio vengono alimentati all’accensione DC della Gang Bar. Il volume regolato in cabina o tramite assi agisce sull’integrazione SRS.`,
+        caveat: `Le rotelle radio possono continuare a scorrere lentamente dopo l’uso della rotellina del mouse: un click o un comando da tastiera le arresta.`,
+        glossaryIds: [`ufd`, `gang-bar`]
+      },
+      {
+        id: `07-02`,
+        code: `07.02`,
+        title: `Frequenza Manuale o Preset sul Keypad (MDEF RAD1/RAD2)`,
+        summary: `Immissione diretta di una frequenza a 6 cifre in canale M o preset`,
+        tag: `MDEF + Keypad`,
+        keybind: `MDEF RAD1/RAD2 + DEK + ENT`,
+        steps: [
+          { ctrl: `Palpebra SX · MDEF`, action: `Premere RAD1 (o RAD2) · Con manopola su M, Keypad mostra RAD1 MAN`, result: `Tasto 9 MAN/PSET alterna pagina manuale o preset (PSET 03, ecc.)` },
+          { ctrl: `Keypad · DEK`, action: `Digitare 3–6 cifre (la prima deve essere 1, 2 o 3) e premere ENT`, result: `Frequenza salvata su M (precedente spostata in PREV; ENT vuoto le scambia)` }
+        ],
+        explain: `Il Keypad illumina solo le cifre valide al passo corrente; una frequenza rifiutata fa lampeggiare la riga. Su un preset, ENT memorizza la frequenza in quel preset.`,
+        caveat: `La radio usa la frequenza manuale solo quando la rispettiva manopola si trova sul canale M.`,
+        glossaryIds: [`keypad`, `mdef`]
+      },
+      {
+        id: `07-03`,
+        code: `07.03`,
+        title: `Configurazione Datalink MIDS (Link 16)`,
+        summary: `Impostazione Net A / Net B, controllo stato e silenzio radio/datalink`,
+        tag: `MDEF MIDS`,
+        keybind: `MDEF MIDS · MDEF XMIT`,
+        steps: [
+          { ctrl: `Palpebra SX · MDEF MIDS`, action: `Premere MIDS -> tasto 1 NET A (o 2 NET B / 3 CONT NET)`, result: `Keypad mostra MIDS NET A (default 001; B 002; CONT 003) · Digitare 0–127 + ENT` },
+          { ctrl: `MDEF MIDS · Key 9 & 4`, action: `Verificare OWN DATA (key 9) e TXRX/RX (key 4)`, result: `Mostra callsign (es. CS ENFIELD 11) · 127 disattiva la rete (NET OFF)` },
+          { ctrl: `MDEF XMIT · Key 2 / 6`, action: `Key 2 ALL SLNT mette MIDS e radar in silenzio · Key 6 ALL NORM ripristina`, result: `Su RX_ONLY la situazione tattica su PA/ATK resta visibile senza trasmettere` }
+        ],
+        explain: `Il modello Link 16 costruisce la rete dai velivoli amici presenti in missione (es. E-3A AWACS con comando EPLRS ON). Le tracce MIDS sono condivise tra PA e ATK.`,
+        caveat: `La finestra MIDS NET sullo sportello strumenti può restare buia (bug noto): fa fede il valore mostrato sullo schermo del Keypad.`,
+        glossaryIds: [`mids-link16`, `mdef`]
+      },
+      {
+        id: `07-04`,
+        code: `07.04`,
+        title: `Sintonizzazione TACAN (Terra / Tanker / Nave) & Pre-Contact`,
+        summary: `Uso del ricevitore TACAN tramite MDEF AIDS e rifornimento in volo`,
+        tag: `MDEF AIDS · AAR`,
+        keybind: `MDEF AIDS · Tanker: Ready - Pre Contact`,
+        steps: [
+          { ctrl: `Palpebra SX · MDEF AIDS`, action: `Verificare key 1 TAC ON, scegliere modo (T/R o key 3 TAC AA per tanker), sintonizzare canale`, result: `Richiede ~3 minuti di warm-up dopo avviamento a freddo` },
+          { ctrl: `Palpebra SX · MDEF XMIT`, action: `Controllare che key 10 TACN sia abilitato`, result: `Senza trasmettitore TACN attivo, non viene mostrata la distanza` },
+          { ctrl: `Rifornimento (AAR)`, action: `Su MHDD FUEL scegliere REFU (TOT, INT o SIM), aprire sonda e premere bind Pre-Contact`, result: `Inviata chiamata radio al tanker · TOT riempie interni poi drop tank` }
+        ],
+        explain: `Il TACAN supporta sia i radiofari dello scenario sia quelli assegnati in missione a tanker o navi. Su HSI selezionare TACAN per avere direzione e distanza sul ponte/aerocisterna.`,
+        caveat: `Il TACAN è solo in ricezione e un beacon creato via script dinamico dopo lo spawn potrebbe non essere captato.`,
+        glossaryIds: [`tacan`, `eng-hyd-fuel`, `pa-hsi`]
+      }
+    ]
+  },
+  {
+    id: `phase-8`,
+    shortTitle: `08 · Atterraggio & Shutdown`,
+    title: `Fase 08 — Avvicinamento, Atterraggio, Spegnimento & Diagnostica`,
+    desc: `Procedura di circuito visivo (nessun ILS attivo), limitazioni carrello/frenata, spegnimento completo motori e batteria, più la guida rapida per risolvere eventuali anomalie.`,
+    items: [
+      {
+        id: `08-01`,
+        code: `08.01`,
+        title: `Circuito Visivo, Riduzione Velocità & Estrazione Carrello`,
+        summary: `Preparazione all’atterraggio sotto i 290 KIAS e attivazione pagina HUD APP`,
+        tag: `Avvicinamento`,
+        keybind: `G (Landing Gear Up/Down)`,
+        steps: [
+          { ctrl: `Navigazione / Circuito`, action: `Impostare un circuito visivo (nessun localizzatore/glideslope ILS disponibile)`, result: `TACAN e PA aiutano a trovare il campo ma non guidano la discesa` },
+          { ctrl: `Velocità < 290 kt`, action: `Ridurre velocità sotto 290 KIAS e premere G (leva carrello su DOWN)`, result: `Carrello esteso · Sotto 250 KIAS HUD commuta su APP · Fari atterraggio accesi` },
+          { ctrl: `MHDD`, action: `Verificare passaggio automatico al formato atterraggio`, result: `MHDD DX torna su ENG · HUD mostra prua riquadrata, velocità riquadrata e AOA` }
+        ],
+        explain: `L’avvicinamento è puramente visivo (VFR). Con carrello estratto e velocità inferiore a 250 nodi l’HUD passa automaticamente alla configurazione d’approccio mostrando l’angolo d’attacco (AOA) e la staffa di energia (E-bracket).`,
+        caveat: `Non estrarre il carrello oltre i 290 nodi.`,
+        glossaryIds: [`gear-nws`, `hud-system`, `mhdd`]
+      },
+      {
+        id: `08-02`,
+        code: `08.02`,
+        title: `Touchdown, Controllo Direzionale & Frenata`,
+        summary: `Decelerazione in pista gestendo la deriva a sinistra ad alta velocità`,
+        tag: `Atterraggio`,
+        keybind: `W / Toe Brakes`,
+        steps: [
+          { ctrl: `Pista · Touchdown`, action: `Toccare pista con assetto corretto e portare le manette al minimo`, result: `Autopilot e Autothrottle staccano · A 120 kt canard a 30° LE-down, a 30 kt livellano` },
+          { ctrl: `Freni & Pedaliera`, action: `Frenare progressivamente (toe brakes o W) contrastando eventuale deriva`, result: `In frenata piena da 130 kt il muso tende di ~9° a sinistra: compensare con pedale DX` }
+        ],
+        explain: `I piani canard aiutano la decelerazione aerodinamica nella corsa di atterraggio dopo un volo effettivo (non si attivano in un decollo abortito).`,
+        caveat: `Applicare poco pedale destro se il velivolo tira a sinistra durante la frenata intensa ad alta velocità.`,
+        glossaryIds: [`fcs-trim`, `gear-nws`]
+      },
+      {
+        id: `08-03`,
+        code: `08.03`,
+        title: `Liberazione Pista & Inserimento Freno di Stazionamento`,
+        summary: `Rullaggio al parcheggio e ripristino formati di terra`,
+        tag: `Parcheggio`,
+        keybind: `LAlt+P`,
+        steps: [
+          { ctrl: `Taxiway / Piazzola`, action: `Liberare la pista, arrestare il velivolo e fermarsi nell’area di sosta`, result: `Velocità 0 nodi` },
+          { ctrl: `Console SX Post. · PARK BRK`, action: `Click SX su leva PARK BRK (o premere LAlt+P)`, result: `Messaggio "PARK BRK ON" · Display tornano ai formati di terra (PWR UP / ENG)` }
+        ],
+        explain: `Inserire il freno di stazionamento prima di spegnere i motori o di richiedere eventuali operazioni di terra (rearm/refuel).`,
+        caveat: `Assicurarsi di avere MASS SAFE e Late Arm SAFE prima di lasciare la pista.`,
+        glossaryIds: [`park-brk`, `mhdd`]
+      },
+      {
+        id: `08-04`,
+        code: `08.04`,
+        title: `Spegnimento Motori (HP SHUT) & Batteria (BATT OFF)`,
+        summary: `Chiusura manette con latch e disalimentazione elettrica finale`,
+        tag: `Shutdown`,
+        keybind: `LAlt+Home + LAlt+Down · Click BATT`,
+        steps: [
+          { ctrl: `Manette · Latch + HP SHUT`, action: `Tenere LAlt+Home e premere BOTH THROTTLES HP SHUT (LAlt+Down)`, result: `Entrambi i motori decelano · Sotto il 55% i generatori si scollegano` },
+          { ctrl: `Console DX · BATT`, action: `Attendere arresto completo motori, poi cliccare BATT indietro su OFF`, result: `Tutti i display e luci esterne si spengono` }
+        ],
+        explain: `HP SHUT richiede il sollevamento del fermo manette esattamente come per IDLE. Con un generatore ancora in linea l’impianto resta alimentato finché i motori non si fermano.`,
+        caveat: `Aprire eventualmente il tettuccio con RCtrl+C prima di portare BATT su OFF (a batteria spenta il comando elettrico tettuccio non opera).`,
+        glossaryIds: [`throttle-latch`, `gang-bar`, `gen-gpower`]
+      },
+      {
+        id: `08-05`,
+        code: `08.05`,
+        title: `Diagnostica Rapida: "Se qualcosa non risponde"`,
+        summary: `Verifiche ordinate per schermo buio, rotta assente, manette o comandi muti`,
+        tag: `Troubleshooting`,
+        keybind: `K03 NORM · Options/Controls`,
+        steps: [
+          { ctrl: `Display Bui / Solo HUD Buio`, action: `Verificare BATT + Ground Power / APU RUN · Controllare HUD ON/OFF`, result: `Senza Ground Power/APU RUN gli schermi non si accendono in Alpha 9.3` },
+          { ctrl: `Formato MHDD Cambiato`, action: `Premere K03 NORM sul display interessato`, result: `Ripristina il formato previsto per la fase di volo corrente` },
+          { ctrl: `Rotta Assente (NO WAYPOINTS)`, action: `Verificare che il Typhoon sia Player con ≥2 waypoint in missione`, result: `Rotta visibile su PA, WPT e DWP (niente trattini)` },
+          { ctrl: `Controllo Muto / NOT MODELLED`, action: `Passare il mouse sul controllo (hover hint) e controllare bind "Typhoon FGR4 (SYNTAX)"`, result: `I comandi non modellati mostrano "not modelled in this build"` }
+        ],
+        explain: `Raccoglie le cause più comuni di mancata risposta nella build Alpha: molti assi e tasti HOTAS non hanno keybind predefinito e richiedono assegnazione manuale in Controls.`,
+        caveat: `Ricordare i tempi di warm-up: INS ~90 s (30 s MEMO), FCS READY ~60 s + 2 motori, TACAN ~3 minuti, Radar 280 s da BATT ON.`,
+        glossaryIds: [`mhdd`, `pwr-up`, `ins`, `tacan`]
+      },
+      {
+        id: `08-06`,
+        code: `08.06`,
+        title: `Menu FAIL TEST & Gestione Avarie (W / CHKL)`,
+        summary: `Verifica guasti simulati e ripristino avvisi su MDEF MISC`,
+        tag: `Diagnostica Avarie`,
+        keybind: `MDEF MISC -> Key 6 FAIL TEST`,
+        steps: [
+          { ctrl: `Palpebra SX · MDEF MISC`, action: `Premere MISC -> tasto 6 FAIL TEST (tasto 11 PAGE, tasto 12 CLR ALL)`, result: `Controllare ed azzerare eventuali avarie di prova prima di volare` },
+          { ctrl: `MHDD · K01 W / CHKL`, action: `Con avviso attivo aprire W -> K17 NEXT scorre gli allarmi · PLUS mostra sistema su SX`, result: `Tasto RShift+N silenzia l’Attention Getter lasciando acceso l’avviso` }
+        ],
+        explain: `Nella build corrente il menu di test avarie è abilitato: consente di sollevare o cancellare guasti fittizi e di consultare la pagina W (Warnings) con i relativi collegamenti su MHDD sinistro.`,
+        caveat: `I guasti impostati dal Mission Editor potrebbero non raggiungere sempre la cabina; pulire sempre CLR ALL in FAIL TEST prima di segnalare un malfunzionamento.`,
+        glossaryIds: [`warnings-chkl`, `mdef`, `attention-getters`]
+      }
+    ]
+  }
+];
+
+// ==================== APPLICATION STATE ====================
+let appState = {
+  completedIds: [],
+  activePhaseId: `phase-1`,
+  expandedIds: [`01-01`],
+  glossaryCategory: `all`,
+  glossaryQuery: ``,
+  highlightedGlossaryId: null,
+  sourceChecklistItemId: null,
+  sourceChecklistPhaseId: null
+};
+
+// Build fast lookup maps
+const glossaryMap = {};
+for (let i = 0; i < GLOSSARY_ENTRIES.length; i++) {
+  glossaryMap[GLOSSARY_ENTRIES[i].id] = GLOSSARY_ENTRIES[i];
+}
+
+const checklistItemMap = {};
+let totalChecklistCount = 0;
+for (let p = 0; p < CHECKLIST_PHASES.length; p++) {
+  const phase = CHECKLIST_PHASES[p];
+  for (let k = 0; k < phase.items.length; k++) {
+    const it = phase.items[k];
+    checklistItemMap[it.id] = { item: it, phase: phase };
+    totalChecklistCount++;
+  }
+}
+
+// ==================== PERSISTENCE ====================
+async function saveState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState({
+        completedIds: appState.completedIds,
+        activePhaseId: appState.activePhaseId,
+        expandedIds: appState.expandedIds,
+        glossaryCategory: appState.glossaryCategory,
+        glossaryQuery: appState.glossaryQuery
+      });
+    }
+  } catch (err) {
+    // Graceful no-op outside host
+  }
+}
+
+async function loadState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        if (Array.isArray(saved.completedIds)) {
+          appState.completedIds = saved.completedIds.filter(function(id) { return Boolean(checklistItemMap[id]); });
+        }
+        if (typeof saved.activePhaseId === `string` && getPhaseById(saved.activePhaseId)) {
+          appState.activePhaseId = saved.activePhaseId;
+        }
+        if (Array.isArray(saved.expandedIds)) {
+          appState.expandedIds = saved.expandedIds.filter(function(id) { return Boolean(checklistItemMap[id]); });
+        }
+        if (typeof saved.glossaryCategory === `string`) {
+          appState.glossaryCategory = saved.glossaryCategory;
+        }
+        if (typeof saved.glossaryQuery === `string`) {
+          appState.glossaryQuery = saved.glossaryQuery;
+        }
+      }
+    }
+  } catch (err) {
+    // Start with defaults
+  }
+}
+
+// ==================== HELPERS ====================
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, `&amp;`)
+    .replace(/</g, `&lt;`)
+    .replace(/>/g, `&gt;`)
+    .replace(/"/g, `&quot;`);
+}
+
+function getPhaseById(phaseId) {
+  for (let i = 0; i < CHECKLIST_PHASES.length; i++) {
+    if (CHECKLIST_PHASES[i].id === phaseId) return CHECKLIST_PHASES[i];
+  }
+  return CHECKLIST_PHASES[0];
+}
+
+function getCategoryLabel(catId) {
+  for (let i = 0; i < GLOSSARY_CATEGORIES.length; i++) {
+    if (GLOSSARY_CATEGORIES[i].id === catId) return GLOSSARY_CATEGORIES[i].label;
+  }
+  return catId;
+}
+
+// ==================== RENDERING ====================
+function renderMetrics() {
+  const doneCount = appState.completedIds.length;
+  const pct = totalChecklistCount > 0 ? Math.round((doneCount / totalChecklistCount) * 100) : 0;
+
+  const pctEl = document.getElementById(`metric-total-pct`);
+  const barEl = document.getElementById(`metric-total-bar`);
+  const subEl = document.getElementById(`metric-total-sub`);
+  if (pctEl) pctEl.textContent = `${pct}%`;
+  if (barEl) {
+    barEl.style.width = `${pct}%`;
+    if (pct === 100) {
+      barEl.classList.add(`is-complete`);
+    } else {
+      barEl.classList.remove(`is-complete`);
+    }
+  }
+  if (subEl) subEl.textContent = `${doneCount} di ${totalChecklistCount} voci completate`;
+
+  const phase = getPhaseById(appState.activePhaseId);
+  let phaseDone = 0;
+  for (let i = 0; i < phase.items.length; i++) {
+    if (appState.completedIds.indexOf(phase.items[i].id) !== -1) phaseDone++;
+  }
+  const phaseCountEl = document.getElementById(`metric-phase-count`);
+  const phaseNameEl = document.getElementById(`metric-phase-name`);
+  if (phaseCountEl) phaseCountEl.textContent = `${phaseDone} / ${phase.items.length}`;
+  if (phaseNameEl) phaseNameEl.textContent = phase.shortTitle;
+
+  const gCountEl = document.getElementById(`metric-glossary-count`);
+  if (gCountEl) gCountEl.textContent = `${GLOSSARY_ENTRIES.length}`;
+}
+
+function renderPhaseTabs() {
+  const container = document.getElementById(`phase-tabs`);
+  if (!container) return;
+
+  let html = ``;
+  for (let i = 0; i < CHECKLIST_PHASES.length; i++) {
+    const phase = CHECKLIST_PHASES[i];
+    const isActive = phase.id === appState.activePhaseId;
+    let done = 0;
+    for (let j = 0; j < phase.items.length; j++) {
+      if (appState.completedIds.indexOf(phase.items[j].id) !== -1) done++;
+    }
+    const allDone = done === phase.items.length && phase.items.length > 0;
+    html += `
+      <button type="button"
+        role="tab"
+        aria-selected="${isActive ? `true` : `false`}"
+        class="phase-tab ${isActive ? `is-active` : ``}"
+        onclick="selectPhase('${phase.id}')">
+        <span>${escapeHtml(phase.shortTitle)}</span>
+        <span class="phase-tab-count ${allDone ? `is-done` : ``}">${allDone ? `✓ ` : ``}${done}/${phase.items.length}</span>
+      </button>
+    `;
+  }
+  container.innerHTML = html;
+}
+
+function renderChecklist() {
+  const phase = getPhaseById(appState.activePhaseId);
+  const titleEl = document.getElementById(`phase-title`);
+  const descEl = document.getElementById(`phase-desc`);
+  const listEl = document.getElementById(`checklist-list`);
+  if (titleEl) titleEl.textContent = phase.title;
+  if (descEl) descEl.textContent = phase.desc;
+  if (!listEl) return;
+
+  let html = ``;
+  for (let i = 0; i < phase.items.length; i++) {
+    const item = phase.items[i];
+    const isChecked = appState.completedIds.indexOf(item.id) !== -1;
+    const isExpanded = appState.expandedIds.indexOf(item.id) !== -1;
+
+    let stepsHtml = ``;
+    for (let s = 0; s < item.steps.length; s++) {
+      const st = item.steps[s];
+      stepsHtml += `
+        <div class="flow-step">
+          <div class="flow-cell">
+            <span class="flow-cell-kicker">Controllo / Posizione</span>
+            <span class="flow-cell-val">${escapeHtml(st.ctrl)}</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+          <div class="flow-cell">
+            <span class="flow-cell-kicker">Azione Richiesta</span>
+            <span class="flow-cell-val">${escapeHtml(st.action)}</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+          <div class="flow-cell is-output">
+            <span class="flow-cell-kicker">Riscontro MHDD / HUD</span>
+            <span class="flow-cell-val">${escapeHtml(st.result)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    let glossaryBtnsHtml = ``;
+    if (Array.isArray(item.glossaryIds)) {
+      for (let g = 0; g < item.glossaryIds.length; g++) {
+        const gId = item.glossaryIds[g];
+        const gEntry = glossaryMap[gId];
+        if (gEntry) {
+          glossaryBtnsHtml += `
+            <button type="button" class="glossary-jump-btn" onclick="openGlossaryEntry('${gId}', '${item.id}', '${phase.id}')">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              <span>Glossario: ${escapeHtml(gEntry.title.split(` — `)[0])}</span>
+            </button>
+          `;
+        }
+      }
+    }
+
+    html += `
+      <article class="checklist-item ${isChecked ? `is-checked` : ``}" id="item-${item.id}">
+        <div class="item-row">
+          <button type="button"
+            class="check-btn"
+            role="checkbox"
+            aria-checked="${isChecked ? `true` : `false`}"
+            aria-label="Segna completato ${escapeHtml(item.code)} ${escapeHtml(item.title)}"
+            onclick="toggleItemCheck('${item.id}')">
+            <span class="check-box">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+          </button>
+
+          <div class="item-main" onclick="toggleItemExpand('${item.id}')">
+            <div class="item-header-line">
+              <span class="item-code">${escapeHtml(item.code)}</span>
+              <span class="item-title">${escapeHtml(item.title)}</span>
+            </div>
+            <div class="item-summary">${escapeHtml(item.summary)}</div>
+          </div>
+
+          <div class="item-meta">
+            <span class="tag">${escapeHtml(item.tag)}</span>
+            ${item.keybind ? `<span class="tag tag-mono">${escapeHtml(item.keybind)}</span>` : ``}
+            <button type="button"
+              class="expand-btn"
+              aria-expanded="${isExpanded ? `true` : `false`}"
+              aria-controls="drawer-${item.id}"
+              onclick="toggleItemExpand('${item.id}')">
+              <span>${isExpanded ? `Chiudi procedura` : `Procedura &amp; dettagli`}</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="item-drawer ${isExpanded ? `is-open` : ``}" id="drawer-${item.id}">
+          <div class="drawer-grid">
+            <div class="drawer-block">
+              <h4 class="drawer-subhead">Sequenza Operativa Passo-Passo (Switch &rarr; Azione &rarr; Display)</h4>
+              <div class="flow-list">
+                ${stepsHtml}
+              </div>
+            </div>
+            <div class="drawer-block">
+              <h4 class="drawer-subhead">Funzione del Sistema &amp; Approfondimenti</h4>
+              <div class="explain-box">
+                <p class="explain-text">${escapeHtml(item.explain)}</p>
+                ${item.caveat ? `<div class="caveat-strip"><strong>Nota Tecnica:</strong>${escapeHtml(item.caveat)}</div>` : ``}
+                <div class="glossary-links-row">
+                  ${glossaryBtnsHtml}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+  listEl.innerHTML = html;
+}
+
+function renderGlossaryControls() {
+  const selectEl = document.getElementById(`glossary-cat-select`);
+  const pillsEl = document.getElementById(`category-pills`);
+  const searchEl = document.getElementById(`glossary-search`);
+
+  if (searchEl && searchEl.value !== appState.glossaryQuery) {
+    searchEl.value = appState.glossaryQuery;
+  }
+
+  if (selectEl) {
+    let optHtml = `<option value="all">Tutte le categorie (${GLOSSARY_ENTRIES.length})</option>`;
+    for (let i = 0; i < GLOSSARY_CATEGORIES.length; i++) {
+      const cat = GLOSSARY_CATEGORIES[i];
+      let count = 0;
+      for (let j = 0; j < GLOSSARY_ENTRIES.length; j++) {
+        if (GLOSSARY_ENTRIES[j].cat === cat.id) count++;
+      }
+      optHtml += `<option value="${cat.id}" ${appState.glossaryCategory === cat.id ? `selected` : ``}>${escapeHtml(cat.label)} (${count})</option>`;
+    }
+    selectEl.innerHTML = optHtml;
+  }
+
+  if (pillsEl) {
+    let pillsHtml = `<button type="button" class="cat-pill ${appState.glossaryCategory === `all` ? `is-active` : ``}" onclick="handleGlossaryCategorySelect('all')">Tutti</button>`;
+    for (let i = 0; i < GLOSSARY_CATEGORIES.length; i++) {
+      const cat = GLOSSARY_CATEGORIES[i];
+      const active = appState.glossaryCategory === cat.id;
+      pillsHtml += `<button type="button" class="cat-pill ${active ? `is-active` : ``}" onclick="handleGlossaryCategorySelect('${cat.id}')">${escapeHtml(cat.label)}</button>`;
+    }
+    pillsEl.innerHTML = pillsHtml;
+  }
+}
+
+function renderGlossary() {
+  const gridEl = document.getElementById(`glossary-grid`);
+  const labelEl = document.getElementById(`glossary-results-label`);
+  if (!gridEl) return;
+
+  const q = appState.glossaryQuery.trim().toLowerCase();
+  const cat = appState.glossaryCategory;
+
+  const filtered = [];
+  for (let i = 0; i < GLOSSARY_ENTRIES.length; i++) {
+    const entry = GLOSSARY_ENTRIES[i];
+    if (cat !== `all` && entry.cat !== cat) continue;
+    if (q !== ``) {
+      const haystack = `${entry.title} ${entry.code} ${entry.keybind} ${entry.location} ${entry.summary} ${entry.specs}`.toLowerCase();
+      if (haystack.indexOf(q) === -1) continue;
+    }
+    filtered.push(entry);
+  }
+
+  if (labelEl) {
+    labelEl.textContent = `Mostrando ${filtered.length} di ${GLOSSARY_ENTRIES.length} voci`;
+  }
+
+  if (filtered.length === 0) {
+    gridEl.innerHTML = `
+      <div class="empty-state">
+        <div class="mono-label">Nessuna voce trovata</div>
+        <p style="margin:0;">Nessun sistema, switch o armamento corrisponde ai criteri "${escapeHtml(appState.glossaryQuery)}" nella categoria selezionata.</p>
+        <button type="button" class="btn btn-primary btn-sm" onclick="clearGlossaryFilters()">Ripristina tutti i filtri</button>
+      </div>
+    `;
+    return;
+  }
+
+  let html = ``;
+  for (let i = 0; i < filtered.length; i++) {
+    const entry = filtered[i];
+    const isTargeted = appState.highlightedGlossaryId === entry.id;
+    const catLabel = getCategoryLabel(entry.cat);
+
+    // Find checklist items that reference this glossary entry
+    let refBtns = ``;
+    let refCount = 0;
+    for (let p = 0; p < CHECKLIST_PHASES.length; p++) {
+      const phase = CHECKLIST_PHASES[p];
+      for (let k = 0; k < phase.items.length; k++) {
+        const it = phase.items[k];
+        if (it.glossaryIds && it.glossaryIds.indexOf(entry.id) !== -1 && refCount < 3) {
+          refCount++;
+          refBtns += `<button type="button" class="btn btn-ghost btn-sm" onclick="jumpToChecklistItem('${it.id}', '${phase.id}')">${escapeHtml(it.code)}</button>`;
+        }
+      }
+    }
+
+    html += `
+      <div class="glossary-card-wrap">
+        <article class="glossary-card ${isTargeted ? `is-targeted` : ``}" id="glossary-${entry.id}">
+          <div>
+            <div class="glossary-card-head">
+              <div class="glossary-badges">
+                <span class="tag">${escapeHtml(catLabel)}</span>
+                <span class="tag tag-mono">${escapeHtml(entry.code)}</span>
+              </div>
+              <h3 class="glossary-title">${escapeHtml(entry.title)}</h3>
+              <div class="glossary-loc">${escapeHtml(entry.location)}</div>
+            </div>
+            <p class="glossary-body" style="margin-top: var(--space-sm);">${escapeHtml(entry.summary)}</p>
+            <div class="glossary-specs" style="margin-top: var(--space-sm);">
+              <strong>Dettagli &amp; Limiti:</strong> ${escapeHtml(entry.specs)}
+            </div>
+          </div>
+          <div class="glossary-card-foot">
+            <span class="mono-label" style="font-size:0.6875rem;">${escapeHtml(entry.keybind)}</span>
+            ${refBtns ? `<div class="glossary-ref-row"><span class="mono-label" style="font-size:0.6875rem;">Checklist:</span>${refBtns}</div>` : ``}
+          </div>
+        </article>
+      </div>
+    `;
+  }
+  gridEl.innerHTML = html;
+}
+
+function renderReturnBanner() {
+  const bannerEl = document.getElementById(`return-banner`);
+  const textEl = document.getElementById(`return-banner-text`);
+  const btnLabelEl = document.getElementById(`return-banner-btn-label`);
+  if (!bannerEl) return;
+
+  if (appState.sourceChecklistItemId && checklistItemMap[appState.sourceChecklistItemId]) {
+    const info = checklistItemMap[appState.sourceChecklistItemId];
+    if (textEl) {
+      textEl.textContent = `Approfondimento richiesto dal punto ${info.item.code}: ${info.item.title}`;
+    }
+    if (btnLabelEl) {
+      btnLabelEl.textContent = `Torna al punto ${info.item.code}`;
+    }
+    bannerEl.classList.add(`is-visible`);
+  } else {
+    bannerEl.classList.remove(`is-visible`);
+  }
+}
+
+function renderAll() {
+  renderMetrics();
+  renderPhaseTabs();
+  renderChecklist();
+  renderGlossaryControls();
+  renderGlossary();
+  renderReturnBanner();
+}
+
+// ==================== INTERACTIVE HANDLERS (HOISTED) ====================
+function selectPhase(phaseId) {
+  appState.activePhaseId = phaseId;
+  resetConfirmationButtons();
+  renderMetrics();
+  renderPhaseTabs();
+  renderChecklist();
+  saveState();
+}
+
+function toggleItemCheck(itemId) {
+  const idx = appState.completedIds.indexOf(itemId);
+  if (idx === -1) {
+    appState.completedIds.push(itemId);
+  } else {
+    appState.completedIds.splice(idx, 1);
+  }
+  renderMetrics();
+  renderPhaseTabs();
+  renderChecklist();
+  saveState();
+}
+
+function toggleItemExpand(itemId) {
+  const idx = appState.expandedIds.indexOf(itemId);
+  if (idx === -1) {
+    appState.expandedIds.push(itemId);
+  } else {
+    appState.expandedIds.splice(idx, 1);
+  }
+  renderChecklist();
+  saveState();
+}
+
+function expandAllInPhase() {
+  const phase = getPhaseById(appState.activePhaseId);
+  for (let i = 0; i < phase.items.length; i++) {
+    const id = phase.items[i].id;
+    if (appState.expandedIds.indexOf(id) === -1) {
+      appState.expandedIds.push(id);
+    }
+  }
+  renderChecklist();
+  saveState();
+}
+
+function collapseAllInPhase() {
+  const phase = getPhaseById(appState.activePhaseId);
+  const phaseIds = phase.items.map(function(it) { return it.id; });
+  appState.expandedIds = appState.expandedIds.filter(function(id) {
+    return phaseIds.indexOf(id) === -1;
+  });
+  renderChecklist();
+  saveState();
+}
+
+function toggleAllChecksInPhase() {
+  const phase = getPhaseById(appState.activePhaseId);
+  let allChecked = true;
+  for (let i = 0; i < phase.items.length; i++) {
+    if (appState.completedIds.indexOf(phase.items[i].id) === -1) {
+      allChecked = false;
+      break;
+    }
+  }
+  if (allChecked) {
+    const phaseIds = phase.items.map(function(it) { return it.id; });
+    appState.completedIds = appState.completedIds.filter(function(id) {
+      return phaseIds.indexOf(id) === -1;
+    });
+  } else {
+    for (let i = 0; i < phase.items.length; i++) {
+      const id = phase.items[i].id;
+      if (appState.completedIds.indexOf(id) === -1) {
+        appState.completedIds.push(id);
+      }
+    }
+  }
+  renderMetrics();
+  renderPhaseTabs();
+  renderChecklist();
+  saveState();
+}
+
+function resetConfirmationButtons() {
+  const btnAll = document.getElementById(`btn-reset-all`);
+  if (btnAll) {
+    btnAll.dataset.armed = `false`;
+    btnAll.classList.remove(`btn-danger-armed`);
+    btnAll.classList.add(`btn-danger-outline`);
+    const spanAll = btnAll.querySelector(`span`);
+    if (spanAll) spanAll.textContent = `Azzera Checklist`;
+  }
+  const btnPhase = document.getElementById(`btn-reset-phase`);
+  if (btnPhase) {
+    btnPhase.dataset.armed = `false`;
+    btnPhase.classList.remove(`btn-danger-armed`);
+    btnPhase.classList.add(`btn-danger-outline`);
+    btnPhase.textContent = `Azzera fase`;
+  }
+}
+
+function handleResetPhase(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.classList.remove(`btn-danger-outline`);
+    btn.classList.add(`btn-danger-armed`);
+    btn.textContent = `Conferma azzeramento fase`;
+    return;
+  }
+  const phase = getPhaseById(appState.activePhaseId);
+  const phaseIds = phase.items.map(function(it) { return it.id; });
+  appState.completedIds = appState.completedIds.filter(function(id) {
+    return phaseIds.indexOf(id) === -1;
+  });
+  resetConfirmationButtons();
+  renderMetrics();
+  renderPhaseTabs();
+  renderChecklist();
+  saveState();
+}
+
+function handleResetAll(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.classList.remove(`btn-danger-outline`);
+    btn.classList.add(`btn-danger-armed`);
+    const span = btn.querySelector(`span`);
+    if (span) span.textContent = `Conferma azzeramento totale`;
+    return;
+  }
+  appState.completedIds = [];
+  resetConfirmationButtons();
+  renderMetrics();
+  renderPhaseTabs();
+  renderChecklist();
+  saveState();
+}
+
+function handleGlossarySearch(val) {
+  appState.glossaryQuery = val;
+  appState.highlightedGlossaryId = null;
+  renderGlossary();
+  saveState();
+}
+
+function handleGlossaryCategorySelect(catId) {
+  appState.glossaryCategory = catId;
+  appState.highlightedGlossaryId = null;
+  renderGlossaryControls();
+  renderGlossary();
+  saveState();
+}
+
+function clearGlossaryFilters() {
+  appState.glossaryCategory = `all`;
+  appState.glossaryQuery = ``;
+  appState.highlightedGlossaryId = null;
+  appState.sourceChecklistItemId = null;
+  appState.sourceChecklistPhaseId = null;
+  renderGlossaryControls();
+  renderGlossary();
+  renderReturnBanner();
+  saveState();
+}
+
+function jumpToGlossarySection() {
+  const sec = document.getElementById(`glossary-section`);
+  if (sec) sec.scrollIntoView({ behavior: `smooth`, block: `start` });
+  const input = document.getElementById(`glossary-search`);
+  if (input) {
+    setTimeout(function() { input.focus(); }, 250);
+  }
+}
+
+function openGlossaryEntry(glossaryId, sourceItemId, sourcePhaseId) {
+  appState.glossaryCategory = `all`;
+  appState.glossaryQuery = ``;
+  appState.highlightedGlossaryId = glossaryId;
+  appState.sourceChecklistItemId = sourceItemId;
+  appState.sourceChecklistPhaseId = sourcePhaseId;
+
+  renderGlossaryControls();
+  renderGlossary();
+  renderReturnBanner();
+  saveState();
+
+  const targetEl = document.getElementById(`glossary-${glossaryId}`);
+  if (targetEl) {
+    targetEl.scrollIntoView({ behavior: `smooth`, block: `center` });
+  }
+}
+
+function jumpToChecklistItem(itemId, phaseId) {
+  appState.activePhaseId = phaseId;
+  if (appState.expandedIds.indexOf(itemId) === -1) {
+    appState.expandedIds.push(itemId);
+  }
+  renderMetrics();
+  renderPhaseTabs();
+  renderChecklist();
+  saveState();
+
+  const el = document.getElementById(`item-${itemId}`);
+  if (el) {
+    el.classList.add(`is-highlighted`);
+    el.scrollIntoView({ behavior: `smooth`, block: `center` });
+    setTimeout(function() {
+      const target = document.getElementById(`item-${itemId}`);
+      if (target) target.classList.remove(`is-highlighted`);
+    }, 1800);
+  }
+}
+
+function returnToSourceChecklistItem() {
+  if (appState.sourceChecklistItemId && appState.sourceChecklistPhaseId) {
+    const itemId = appState.sourceChecklistItemId;
+    const phaseId = appState.sourceChecklistPhaseId;
+    appState.sourceChecklistItemId = null;
+    appState.sourceChecklistPhaseId = null;
+    appState.highlightedGlossaryId = null;
+    renderGlossary();
+    renderReturnBanner();
+    jumpToChecklistItem(itemId, phaseId);
+  }
+}
+
+// ==================== INIT ====================
+async function initApp() {
+  await loadState();
+  renderAll();
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+<a href="index.html" aria-label="Torna alla home" style="position:fixed;right:16px;bottom:16px;z-index:9999;background:#161616;color:#fff;font:600 15px sans-serif;padding:14px 18px;text-decoration:none;border:1px solid #fff">Home</a>
+</body>
+</html>

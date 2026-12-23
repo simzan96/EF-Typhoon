@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="carbon">
+  <title>Armamento Typhoon FGR4 — Build 1.0.7</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0043ce;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Semantic status containers & text (WCAG AA compliant on white & gray 10) */
+      --positive: #198038;
+      --positive-bg: #defbe6;
+      --positive-ink: #0e6027;
+      --warning: #8e6a00;
+      --warning-border: #f1c21b;
+      --warning-bg: #fcf4d6;
+      --warning-ink: #5c4300;
+      --error-bg: #fff1f1;
+      --error-ink: #a2191f;
+      --neutral-bg: #e0e0e0;
+      --neutral-ink: #161616;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --focus: #0f62fe;
+
+      /* Type scale (Dashboard / Data Explorer) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1440px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .headline strong { font-weight: 600; }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .label-mono {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .lede {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    /* Header section */
+    .doc-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .build-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-sm);
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 500;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+    .tag-chip--neutral {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* KPI tiles */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-tile {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-tile--primary {
+      border-bottom: var(--indicator);
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 2rem;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Filter & Control Panel */
+    .controls-panel {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .controls-top {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.4fr) repeat(2, minmax(170px, 1fr)) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .carbon-input, .carbon-select {
+      height: 40px;
+      width: 100%;
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: 0;
+      padding: 0 var(--space-md);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .carbon-select {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .carbon-input:hover, .carbon-select:hover {
+      background-color: var(--surface-container-high);
+    }
+    .carbon-input:focus-visible, .carbon-select:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: -2px;
+    }
+
+    .controls-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+    }
+
+    /* Tabs / Filter buttons */
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .tab-btn {
+      height: 40px;
+      padding: 0 var(--space-md);
+      background-color: transparent;
+      border: 0;
+      border-bottom: 2px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 400;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tab-btn.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+      background-color: var(--background);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      height: 40px;
+      padding: 0 var(--space-md);
+      border-radius: 0;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn--secondary {
+      background-color: var(--background);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn--secondary:hover {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--ghost {
+      background-color: transparent;
+      color: var(--primary);
+    }
+    .btn--ghost:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .btn--primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn--primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .results-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) 0;
+    }
+    .results-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Main Weapons Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-top: 2px solid var(--on-surface);
+      border-bottom: var(--rule);
+      background-color: var(--background);
+    }
+
+    .weapons-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+
+    .weapons-table thead th {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: bottom;
+      border-bottom: 1px solid var(--outline);
+      white-space: nowrap;
+    }
+
+    .weapons-table tbody tr {
+      border-bottom: var(--rule);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .weapons-table tbody tr:nth-child(even) {
+      background-color: var(--surface-container-low);
+    }
+    .weapons-table tbody tr:hover {
+      background-color: var(--primary-container);
+    }
+    .weapons-table tbody tr.is-selected {
+      background-color: var(--primary-container);
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+    }
+
+    .weapons-table td {
+      padding: var(--space-md);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    /* Column widths for balanced desktop reading */
+    .col-name { min-width: 165px; width: 12%; }
+    .col-desc { min-width: 185px; width: 14%; }
+    .col-status { min-width: 135px; width: 10%; }
+    .col-range { min-width: 135px; width: 10%; }
+    .col-guidance { min-width: 135px; width: 10%; }
+    .col-use { min-width: 165px; width: 12%; }
+    .col-proc { min-width: 270px; width: 17%; }
+    .col-avoid { min-width: 240px; width: 15%; }
+
+    .weapon-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .weapon-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .weapon-pylons {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Category & Status pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 22px;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+    }
+    .pill--aa {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .pill--ag {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .pill--ok {
+      background-color: var(--positive-bg);
+      color: var(--positive-ink);
+    }
+    .pill--warn {
+      background-color: var(--warning-bg);
+      color: var(--warning-ink);
+    }
+    .pill--err {
+      background-color: var(--error-bg);
+      color: var(--error-ink);
+    }
+    .pill--inert {
+      background-color: var(--neutral-bg);
+      color: var(--neutral-ink);
+    }
+
+    .status-note {
+      margin-top: var(--space-xs);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .mono-figure {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    /* Keybinds & HUD codes */
+    kbd, .hud-code {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      line-height: 1.3;
+      padding: 1px 5px;
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+    kbd {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      border-bottom: 1px solid var(--outline);
+      font-weight: 500;
+    }
+    .hud-code {
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      font-weight: 600;
+    }
+
+    /* Lists inside table cells */
+    .proc-list, .avoid-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .proc-list li, .avoid-list li {
+      font-size: 0.8125rem;
+      line-height: 1.4;
+    }
+
+    /* Card View (Alternative view mode) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .weapon-card {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      border-top: 2px solid var(--outline);
+    }
+    .weapon-card--ok { border-top-color: var(--positive); }
+    .weapon-card--warn { border-top-color: var(--warning-border); }
+    .weapon-card--err { border-top-color: var(--error); }
+    .weapon-card--inert { border-top-color: var(--outline); }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .card-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background-color: var(--background);
+      padding: var(--space-sm);
+      border-left: var(--indicator);
+    }
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .card-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .card-block--warn {
+      background-color: var(--background);
+      padding: var(--space-sm);
+      border-left: 3px solid var(--error);
+    }
+
+    /* Spotlight / Quick Kneeboard Panel */
+    .spotlight-panel {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      border-left: 3px solid var(--primary);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .spotlight-box {
+      background-color: var(--background);
+      padding: var(--space-md);
+    }
+
+    /* Supporting Reference Sections */
+    .ref-section {
+      border-top: var(--rule);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .info-panel {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .callout-strip {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      border-left: 3px solid var(--primary);
+      font-size: 0.875rem;
+    }
+    .callout-strip--warn {
+      border-left-color: var(--error);
+    }
+
+    .compact-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      background-color: var(--background);
+    }
+    .compact-table th {
+      background-color: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      text-align: left;
+      border-bottom: 1px solid var(--outline);
+    }
+    .compact-table td {
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: var(--rule);
+      vertical-align: top;
+    }
+    .compact-table tr:nth-child(even) td {
+      background-color: var(--surface-container-low);
+    }
+
+    .codes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .code-tile {
+      background-color: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Empty state */
+    .empty-state {
+      background-color: var(--surface-container);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      border-left: 3px solid var(--outline);
+    }
+
+    /* Footer */
+    .doc-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .is-hidden { display: none !important; }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .controls-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .spotlight-grid { grid-template-columns: 1fr; }
+      .two-col-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .doc-header { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .controls-top { grid-template-columns: 1fr; }
+      .card-specs { grid-template-columns: 1fr; }
+      .spotlight-panel { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#161616">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Typhoon">
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Header -->
+    <header class="doc-header">
+      <div>
+        <div class="build-meta">
+          <span class="tag-chip">Typhoon FGR4 · SYNTAX Closed Alpha</span>
+          <span class="tag-chip tag-chip--neutral">Build 1.0.7 (714e38ea)</span>
+          <span class="tag-chip tag-chip--neutral">14 Schede Armamento</span>
+        </div>
+        <h1 class="headline">Matrice Operativa Armi <strong>Typhoon FGR4</strong></h1>
+        <p class="lede">
+          Riferimento tattico completo per tutte le 14 configurazioni d'arma presenti nella build 1.0.7 (8 Aria-Aria e 6 Aria-Suolo): stato di implementazione, portata, guida, impiego ideale, sequenza esatta con tasti default e limitazioni o bug noti.
+        </p>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="btn-view-table" class="btn btn--primary" onclick="setViewMode('table')">Vista Tabella</button>
+        <button type="button" id="btn-view-cards" class="btn btn--secondary" onclick="setViewMode('cards')">Vista Schede</button>
+      </div>
+    </header>
+
+    <!-- KPI Strip -->
+    <section aria-label="Riepilogo stato armamento">
+      <div class="kpi-grid">
+        <div class="kpi-tile kpi-tile--primary">
+          <span class="label-mono">Armi Censite</span>
+          <span class="kpi-value">14</span>
+          <span class="kpi-sub">8 Aria-Aria · 6 Aria-Suolo (specchio schede kneeboard)</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label-mono">Operative (Build 1.0.7)</span>
+          <span class="kpi-value">9</span>
+          <span class="kpi-sub">5 A/A operative + 3 A/G operative + 1 APKWS A/A</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label-mono">Parziali / In Test</span>
+          <span class="kpi-value">2</span>
+          <span class="kpi-sub">Cannone Mauser BK-27 (A/A e A/G): untested in build</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label-mono">Non Operative / Inerti</span>
+          <span class="kpi-value">3</span>
+          <span class="kpi-sub">Brimstone 2, Brimstone RF (non lanciano) e ASRAAM Captive</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter & Search Controls -->
+    <section class="controls-panel" aria-label="Filtri e ricerca armamento">
+      <div class="controls-top">
+        <div class="field-group">
+          <label class="field-label" for="search-input">Cerca arma, bind, codice HUD o bug</label>
+          <input id="search-input" class="carbon-input" type="search" placeholder="Es. PWIV, RShift+3, RADAR WAIT, 57°, stazioni 4…" oninput="handleSearchInput(this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="status-select">Stato operativo (Build 1.0.7)</label>
+          <select id="status-select" class="carbon-select" onchange="setStatusFilter(this.value)">
+            <option value="all">Tutti gli stati (14)</option>
+            <option value="operativa">Operativa (9)</option>
+            <option value="parziale">Parziale / In test (2)</option>
+            <option value="non-operativa">Non operativa / Inerte (3)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="guidance-select">Tipo di guida</label>
+          <select id="guidance-select" class="carbon-select" onchange="setGuidanceFilter(this.value)">
+            <option value="all">Tutte le guide</option>
+            <option value="radar">Radar Attivo (MRM)</option>
+            <option value="ir">Infrarosso (Boresight)</option>
+            <option value="laser">Laser / GPS-INS</option>
+            <option value="balistica">Balistica / Inerte</option>
+          </select>
+        </div>
+        <div>
+          <button type="button" class="btn btn--ghost" onclick="resetFilters()">Azzera filtri</button>
+        </div>
+      </div>
+
+      <div class="controls-bottom">
+        <div class="tab-row" role="tablist" aria-label="Filtro categoria">
+          <button type="button" role="tab" aria-selected="true" class="tab-btn is-active" data-cat="all" onclick="setCategoryFilter('all')">Tutte (14)</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" data-cat="aa" onclick="setCategoryFilter('aa')">Aria-Aria · A/A (8)</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" data-cat="ag" onclick="setCategoryFilter('ag')">Aria-Suolo · A/G (6)</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" data-cat="bvr-standoff" onclick="setCategoryFilter('bvr-standoff')">BVR &amp; Stand-off</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" data-cat="wvr-tac" onclick="setCategoryFilter('wvr-tac')">WVR, Razzi &amp; Cannone</button>
+        </div>
+        <div class="results-bar">
+          <span id="results-counter" class="results-count">Visualizzate 14 di 14 armi</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Weapon Quick Spotlight (Appears when user clicks a row/card) -->
+    <section id="spotlight-panel" class="spotlight-panel is-hidden" aria-live="polite">
+      <div>
+        <div class="label-mono">Scheda Rapida Selezionata · Kneeboard Focus</div>
+        <h2 id="spot-title" class="section-title" style="margin-top: var(--space-xs);">—</h2>
+        <div id="spot-meta" class="weapon-meta" style="margin-top: var(--space-xs);"></div>
+        <div class="spotlight-grid">
+          <div class="spotlight-box">
+            <div class="label-mono">Miglior Impiego &amp; Inviluppo</div>
+            <p id="spot-use" style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem;"></p>
+          </div>
+          <div class="spotlight-box">
+            <div class="label-mono">Sequenza Chiave (Cosa Fare)</div>
+            <ol id="spot-proc" class="proc-list" style="margin-top: var(--space-xs);"></ol>
+          </div>
+          <div class="spotlight-box">
+            <div class="label-mono">Cosa Evitare / Bug Noti</div>
+            <ul id="spot-avoid" class="avoid-list" style="margin-top: var(--space-xs);"></ul>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn btn--ghost" onclick="closeSpotlight()">Chiudi focus</button>
+    </section>
+
+    <!-- Main Table Container -->
+    <section id="table-section" aria-label="Tabella comparativa armamento">
+      <div class="table-wrap">
+        <table class="weapons-table">
+          <thead>
+            <tr>
+              <th class="col-name">Arma &amp; Categoria</th>
+              <th class="col-desc">Breve Descrizione</th>
+              <th class="col-status">Stato 1.0.7</th>
+              <th class="col-range">Range / Portata</th>
+              <th class="col-guidance">Tipo di Guida</th>
+              <th class="col-use">Miglior Impiego</th>
+              <th class="col-proc">Cosa Fare (Sequenza &amp; Comandi)</th>
+              <th class="col-avoid">Cosa Evitare / Bug Noti</th>
+            </tr>
+          </thead>
+          <tbody id="weapons-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Alternative Cards Container -->
+    <section id="cards-section" class="is-hidden" aria-label="Schede dettagliate armamento">
+      <div id="weapons-cards" class="cards-grid"></div>
+    </section>
+
+    <!-- Empty State -->
+    <section id="empty-state" class="empty-state is-hidden">
+      <div class="label-mono">Nessuna corrispondenza</div>
+      <h2 class="section-title">Nessuna arma soddisfa i filtri attivi</h2>
+      <p style="margin: 0; color: var(--on-surface-variant);">
+        I filtri combinati (categoria, stato operativo, tipo di guida o testo di ricerca) non hanno restituito risultati.
+      </p>
+      <button type="button" class="btn btn--primary" onclick="resetFilters()">Ripristina tutti i filtri</button>
+    </section>
+
+    <!-- Supporting Reference 1: Arming & Release Rules -->
+    <section class="ref-section" aria-label="Regole comuni di armamento e rilascio">
+      <div class="section-head">
+        <div>
+          <div class="label-mono">Architettura Armi · Principi Comuni</div>
+          <h2 class="section-title">Sicurezze (MASS vs Late Arm) e Comandi di Fuoco</h2>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="info-panel">
+          <div class="label-mono">Doppia Sicurezza &amp; Comandi Stick</div>
+          <table class="compact-table">
+            <thead>
+              <tr>
+                <th>Controllo</th>
+                <th>Bind Default</th>
+                <th>Funzione &amp; Armi Abilitate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>MASS (Arm 1 di 2)</strong></td>
+                <td><kbd>LAlt+M</kbd> (su) / <kbd>LCtrl+M</kbd> (giù)</td>
+                <td>Spawna su <span class="hud-code">SAFE</span>. Passa a <span class="hud-code">STBY</span> (apre STORES) e poi a <span class="hud-code">LIVE</span>. Necessario per qualsiasi arma.</td>
+              </tr>
+              <tr>
+                <td><strong>Late Arm (Arm 2 di 2)</strong></td>
+                <td><kbd>LCtrl+L</kbd> (toggle)</td>
+                <td>Sicura specifica del <strong>trigger</strong> (missili A/A, cannone A/A e A/G, APKWS A/A). Non blocca il pickle bombe.</td>
+              </tr>
+              <tr>
+                <td><strong>Stick: trigger, fire</strong></td>
+                <td><kbd>Space</kbd></td>
+                <td>Spara missili A/A (Meteor, AMRAAM, ASRAAM, IRIS-T, AIM-9M), cannone A/A e A/G, APKWS A/A.</td>
+              </tr>
+              <tr>
+                <td><strong>Stick: A/G release (pickle)</strong></td>
+                <td><kbd>RAlt+Space</kbd></td>
+                <td>Rilascia Paveway IV, Storm Shadow e APKWS A/G. Nessun effetto su cannone A/G.</td>
+              </tr>
+              <tr>
+                <td><strong>Weapon deselect</strong></td>
+                <td><kbd>RShift+0</kbd> / <kbd>K06 NO WPN</kbd></td>
+                <td>Disattiva l'arma selezionata e riporta l'HUD in modalità <span class="hud-code">NAV</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-panel">
+          <div class="label-mono">Note Critiche Build 1.0.7</div>
+          <div class="callout-strip callout-strip--warn">
+            <strong>Il radar parte già acceso allo spawn:</strong> non premere <kbd>I</kbd> all'avvio o lo spegnerai (riaccenderlo richiede 280 s di test + warm-up su cold start).
+          </div>
+          <div class="callout-strip">
+            <strong>Laser Solo Single Player:</strong> il pod FLIR e il laser funzionano solo in locale/SP. Un client multiplayer riceve <span class="hud-code">MP CLIENT</span> e non emette. Codice valido: <span class="mono-figure">1111–1788</span> (default <span class="mono-figure">1688</span>).
+          </div>
+          <div class="callout-strip">
+            <strong>HARM rimosso dal 20 Nov 2026:</strong> il Typhoon FGR4 della RAF non trasporta AGM-88 HARM. Non esistono più né lo store né il preset SEAD nel Mission Editor.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supporting Reference 2: HUD / STORES Warning Decoder -->
+    <section class="ref-section" aria-label="Decodifica messaggi di rifiuto e stato">
+      <div class="section-head">
+        <div>
+          <div class="label-mono">Troubleshooting in Volo</div>
+          <h2 class="section-title">Decodifica Messaggi HUD, STORES e FLIR</h2>
+        </div>
+      </div>
+      <div class="codes-grid">
+        <div class="code-tile">
+          <span class="hud-code">RADAR WAIT</span>
+          <span style="font-size: 0.8125rem;">DCS sta completando il passaggio del lock al Meteor/AIM-120C. Mantieni il bersaglio agganciato senza premere di nuovo.</span>
+        </div>
+        <div class="code-tile">
+          <span class="hud-code">MASS NOT LIVE</span> / <span class="hud-code">LATE ARM SAFE</span>
+          <span style="font-size: 0.8125rem;">Una delle due sicure non è armata. Se un interruttore fisico Late Arm non risponde, spostalo su SAFE e poi su ARM una volta.</span>
+        </div>
+        <div class="code-tile">
+          <span class="hud-code">WEIGHT ON WHEELS</span>
+          <span style="font-size: 0.8125rem;">Sei ancora a terra: tutte le armi e le contromisure (chaff/flare) sono inibite finché il carrello è compresso.</span>
+        </div>
+        <div class="code-tile">
+          <span class="hud-code">HUD NOT A/G</span>
+          <span style="font-size: 0.8125rem;">Per Paveway IV l'HUD deve trovarsi in <span class="hud-code">AUTO</span> o <span class="hud-code">CCIP</span> (<kbd>RAlt+B</kbd> o <kbd>RShift+3</kbd>).</span>
+        </div>
+        <div class="code-tile">
+          <span class="hud-code">SS TOO FAST / HIGH / BANK</span>
+          <span style="font-size: 0.8125rem;">Storm Shadow fuori inviluppo: mantieni Mach 0.60–0.95, quota 1.000–36.000 ft, ali livellate, 0.5–2 g finché compare <span class="hud-code">SS READY</span>.</span>
+        </div>
+        <div class="code-tile">
+          <span class="hud-code">TOO CLOSE / OUT RNG</span>
+          <span style="font-size: 0.8125rem;">Storm Shadow sotto i 10 km (<span class="hud-code">TOO CLOSE</span>) oppure oltre i 250 km (<span class="hud-code">OUT RNG</span>).</span>
+        </div>
+        <div class="code-tile">
+          <span class="hud-code">NO GPS</span>
+          <span style="font-size: 0.8125rem;">Un update di DCS ha disabilitato internamente il sistema a coordinate per Storm Shadow (Paveway IV in laser non ne risente).</span>
+        </div>
+        <div class="code-tile">
+          <span class="hud-code">MASK / GMBL</span> (FLIR)
+          <span style="font-size: 0.8125rem;"><span class="hud-code">MASK</span>: bersaglio nel settore posteriore (±45° coda). <span class="hud-code">GMBL</span>: limite gimbal o orizzonte in A/G.</span>
+        </div>
+        <div class="code-tile">
+          <span class="hud-code">NO TGT / NO LASER / NO AIM</span>
+          <span style="font-size: 0.8125rem;">Manca designazione (<kbd>RShift+D</kbd>), lock radar (APKWS A/A), punto al suolo valido o emissione laser (<kbd>RShift+F</kbd>).</span>
+        </div>
+        <div class="code-tile">
+          <span class="hud-code">WARM UP / RDR STBY / RADAR OFF</span>
+          <span style="font-size: 0.8125rem;">Radar in riscaldamento (280 s da BATT ON), in standby a terra, in <span class="hud-code">ALL SLNT</span> su MDEF XMIT, oppure spento con <kbd>I</kbd>.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supporting Reference 3: Ready Loadouts & Stations -->
+    <section class="ref-section" aria-label="Loadout predefiniti e stazioni piloni">
+      <div class="section-head">
+        <div>
+          <div class="label-mono">Mission Editor · Stazioni &amp; Loadout</div>
+          <h2 class="section-title">Compatibilità Piloni e 14 Loadout Predefiniti RAF</h2>
+        </div>
+      </div>
+      <div class="two-col-grid">
+        <div class="info-panel">
+          <div class="label-mono">Mappa Piloni Principali</div>
+          <table class="compact-table">
+            <thead>
+              <tr>
+                <th>Stazioni</th>
+                <th>Armamento &amp; Note Strutturali</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono-figure">Fusoliera (4x)</td>
+                <td><strong>Meteor</strong> (prioritario) o <strong>AIM-120C-5</strong>. Coppia anteriore livellata (prese d'aria esterne); posteriore inclinata verso i motori (prese interne).</td>
+              </tr>
+              <tr>
+                <td class="mono-figure">2, 12 (Esterni)</td>
+                <td><strong>ASRAAM</strong>, <strong>AIM-9M</strong>, <strong>IRIS-T</strong> (partner nations), Captive ASRAAM. Eiettori chaff in coda ai rail.</td>
+              </tr>
+              <tr>
+                <td class="mono-figure">3, 11 (Medi)</td>
+                <td><strong>ASRAAM</strong>, <strong>Meteor</strong>, <strong>Brimstone 2/RF</strong> (1 lanciatore triplo per ala fuori dal serbatoio), <strong>APKWS</strong> (LAU-131).</td>
+              </tr>
+              <tr>
+                <td class="mono-figure">4, 10 (Interni-Medi)</td>
+                <td><strong>Meteor</strong>, <strong>Paveway IV</strong>, <strong>Storm Shadow</strong> (uniche stazioni abilitate per Storm Shadow), serbatoi alari.</td>
+              </tr>
+              <tr>
+                <td class="mono-figure">14, 15 (Inboard)</td>
+                <td>Nuovi piloni alari interni (compaiono solo se caricati): <strong>Meteor</strong> o <strong>Paveway IV</strong>.</td>
+              </tr>
+              <tr>
+                <td class="mono-figure">7 / 9</td>
+                <td><strong>Targeting Pod (Litening)</strong> — richiesto per video TV/FLIR e lasing guidato (anche se Paveway IV può sganciare su WP senza pod).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-panel">
+          <div class="label-mono">Loadout Pronti nel Mission Editor</div>
+          <table class="compact-table">
+            <thead>
+              <tr>
+                <th>Nome Loadout</th>
+                <th>Configurazione Armi &amp; Pod</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>QRA</strong></td><td>Meteor ×4, ASRAAM ×2, 2 serbatoi alari</td></tr>
+              <tr><td><strong>Air defence heavy</strong></td><td>Meteor ×4, AIM-120C-5 ×2, ASRAAM ×2, 2 serbatoi alari</td></tr>
+              <tr><td><strong>Air Superiority (×6 / ×4)</strong></td><td>Meteor ×6 + ASRAAM ×2 (o Meteor ×4 + ASRAAM ×4), 3 serbatoi</td></tr>
+              <tr><td><strong>Range / ferry</strong></td><td>AIM-120C ×4, 3 serbatoi</td></tr>
+              <tr><td><strong>Strike / Strike long legs</strong></td><td>Paveway IV ×2 (o ×4), Meteor ×2, ASRAAM ×2, pod, 2 alari / 1 ventrale</td></tr>
+              <tr><td><strong>Strike (PWIV) / Interdiction / Heavy</strong></td><td>Paveway IV ×2 / ×4 / ×6 (usa staz. 14–15), Meteor ×3, ASRAAM ×2, pod staz. 9</td></tr>
+              <tr><td><strong>CAS / Strike and CAS</strong></td><td>Brimstone 2 ×6 (+ PWIV ×2 in Strike &amp; CAS), Meteor ×2–3, ASRAAM ×2, pod</td></tr>
+              <tr><td><strong>Deep strike</strong></td><td>Storm Shadow ×2 (staz. 4/10), Meteor ×2, AIM-120C-5 ×2, ASRAAM ×2, tank ventrale</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      <span>Dati estratti da documentazione SYNTAX Typhoon FGR4 Closed Alpha v1.0.7 (build 714e38ea): User Manual, Kneeboard Cards A4 (14 schede armi), HUD Pilot Guide, Known Issues, Quick Start e Changelog 1.0.7.</span>
+      <span>Nota di compatibilità: solo uso offline/reference; verificare i tasti personalizzati in Options &gt; Controls &gt; Typhoon FGR4 (SYNTAX).</span>
+    </footer>
+
+  </div>
+
+  <script>
+    const WEAPONS = [
+      {
+        id: `meteor`,
+        name: `MBDA Meteor`,
+        domain: `aa`,
+        domainLabel: `Aria-Aria (A/A)`,
+        subCategory: `BVR / MRM`,
+        filterGroup: `bvr-standoff`,
+        guidanceGroup: `radar`,
+        pylons: `Fusoliera (4x), Alari 3, 4, 10, 11, 14, 15`,
+        description: `Missile aria-aria BVR a lungo raggio (MRM) con modello 3D dedicato SYNTAX. Prioritario sull'AIM-120C sulle stazioni ventrali.`,
+        statusKey: `operativa`,
+        statusLabel: `Operativa (Fix 1.0.7)`,
+        statusNote: `7 su 7 lanci riusciti in 1.0.7 dopo il fix all'attesa lock DCS.`,
+        range: `Lungo raggio BVR. Scala HUD fino a 20 NM con marcatori Rmin, Rmax e No-Escape.`,
+        guidance: `Radar Attivo (MRM) tramite lock radar su ATK o helmet lock.`,
+        bestUse: `Ingaggi BVR ad alta quota contro caccia e bombardieri prima di entrare nel raggio visivo. Sfrutta i nuovi piloni 14–15 nei loadout pesanti.`,
+        procedure: [
+          `In volo, arma master: <kbd>LAlt+M</kbd> fino a <span class="hud-code">MASS LIVE</span>.`,
+          `Arma il trigger: <kbd>LCtrl+L</kbd> (<span class="hud-code">Late Arm ARM</span>).`,
+          `Seleziona MRM: <kbd>RShift+6</kbd> (prima pressione = Meteor) o su STORES.`,
+          `Aggancia su ATK con <kbd>Enter</kbd> (o helmet lock) e attendi <span class="hud-code">IN RNG</span> tra Rmin e Rmax.`,
+          `Premi <kbd>Space</kbd> una volta per missile.`
+        ],
+        avoid: [
+          `Premendo prima che DCS accetti il lock compare <span class="hud-code">RADAR WAIT</span>: mantieni il lock finché parte.`,
+          `La modalità <span class="hud-code">RAID/TWS</span> necessita ancora di test in volo (rischio timeout).`,
+          `Non esistono DLZ dinamiche complete né avviso <span class="hud-code">SHOOT</span> (non si accende mai).`,
+          `A terra o con sicure su SAFE il tiro è rifiutato (<span class="hud-code">WEIGHT ON WHEELS</span> / <span class="hud-code">MASS NOT LIVE</span>).`
+        ]
+      },
+      {
+        id: `aim120c`,
+        name: `AIM-120C-5 (AMRAAM)`,
+        domain: `aa`,
+        domainLabel: `Aria-Aria (A/A)`,
+        subCategory: `BVR / MRM`,
+        filterGroup: `bvr-standoff`,
+        guidanceGroup: `radar`,
+        pylons: `Fusoliera (dopo Meteor), 4, 10`,
+        description: `Missile aria-aria BVR medio-lungo raggio (AIM-120C-5 RAF, listato come AIM-120C nel Mission Editor). Modello 3D stand-in DCS.`,
+        statusKey: `operativa`,
+        statusLabel: `Operativa (Fix 1.0.7)`,
+        statusNote: `7 su 7 lanci riusciti nei test 1.0.7; supporta helmet lock fino a 45° off-nose.`,
+        range: `Medio-lungo raggio BVR. Scala HUD 20 NM con marcatori Rmin / Rmax (<span class="hud-code">IN RNG</span>).`,
+        guidance: `Radar Attivo (MRM) con handover da lock radar su ATK o casco HMD (fino a 45°).`,
+        bestUse: `Ingaggi BVR secondari dopo i Meteor, loadout Air Defence Heavy / Deep Strike / Ferry, o tiri rapidi off-boresight tramite lock dal casco.`,
+        procedure: [
+          `Imposta <kbd>LAlt+M</kbd> (<span class="hud-code">MASS LIVE</span>) e <kbd>LCtrl+L</kbd> (<span class="hud-code">Late Arm ARM</span>).`,
+          `Premi <kbd>RShift+6</kbd> una prima volta per Meteor, poi una seconda per ciclare ad AIM-120C.`,
+          `Aggancia la traccia su ATK (<kbd>Enter</kbd>) o tramite helmet lock fino a 45° off-nose.`,
+          `Controlla <span class="hud-code">IN RNG</span> sull'HUD e premi <kbd>Space</kbd> una volta.`
+        ],
+        avoid: [
+          `Se compare <span class="hud-code">RADAR WAIT</span>, non mollare il lock mentre DCS acquisisce il bersaglio.`,
+          `Le lettere delle tracce su HUD (<span class="hud-code">A–H</span>) possono differire da ATK (<span class="hud-code">A, C–J</span>): abbina per posizione.`,
+          `Usa forma esterna stand-in DCS; nessun avviso <span class="hud-code">SHOOT</span> su HUD.`
+        ]
+      },
+      {
+        id: `asraam`,
+        name: `MBDA ASRAAM`,
+        domain: `aa`,
+        domainLabel: `Aria-Aria (A/A)`,
+        subCategory: `WVR / Short Range`,
+        filterGroup: `wvr-tac`,
+        guidanceGroup: `ir`,
+        pylons: `Esterni 2, 12 · Medi 3, 11`,
+        description: `Missile IR corto raggio con modello 3D dedicato SYNTAX (alette a X sui rail esterni). Su HUD e STORES mostra il nome proprio ASRAAM.`,
+        statusKey: `operativa`,
+        statusLabel: `Operativa (Boresight)`,
+        statusNote: `Ricerca (diamante tratteggiato) separata da acquisizione (esagono) dalla 1.0.5.`,
+        range: `Corto raggio WVR: hit testati tra 1.5 e 1.9 NM su trasporti; seeker esteso fino a 57° off-nose.`,
+        guidance: `Infrarosso (IR) in <strong>boresight</strong>: nessun tono di lock, il seeker cerca dopo il lancio.`,
+        bestUse: `Dogfight WVR ravvicinato e ingaggi ad alto angolo off-boresight puntando il muso/cerchio HUD verso il bersaglio.`,
+        procedure: [
+          `Premi <kbd>LAlt+M</kbd> (<span class="hud-code">MASS STBY</span>), poi <kbd>RShift+1</kbd> (<span class="hud-code">SRAAM</span>) o <kbd>K16 SRAM</kbd> su STORES.`,
+          `Porta <kbd>LAlt+M</kbd> a <span class="hud-code">MASS LIVE</span> e <kbd>LCtrl+L</kbd> su <span class="hud-code">Late Arm ARM</span>.`,
+          `Opzionale: lock radar (<kbd>Enter</kbd>) per vedere distanza e chiusura (non obbligatorio).`,
+          `Inquadra il bersaglio nel cerchio HUD e premi <kbd>Space</kbd> una volta per missile.`,
+          `Al termine: <kbd>LCtrl+L</kbd>, <kbd>LCtrl+M</kbd> ×2, <kbd>RShift+0</kbd>.`
+        ],
+        avoid: [
+          `<strong>Non aspettare alcun tono audio di lock</strong>: in questa build è assente.`,
+          `Se non selezioni prima il missile (<kbd>RShift+1</kbd>), <kbd>Space</kbd> spara il cannone!`,
+          `L'estensione seeker fino a 57° off-nose (da 30°) non è ancora stata provata su bersagli reali agli estremi.`,
+          `Esauriti i missili rimane nel ciclo <span class="hud-code">NEXT WPN</span> con conteggio <span class="mono-figure">0</span>.`
+        ]
+      },
+      {
+        id: `aim9m`,
+        name: `AIM-9M Sidewinder`,
+        domain: `aa`,
+        domainLabel: `Aria-Aria (A/A)`,
+        subCategory: `WVR / Short Range`,
+        filterGroup: `wvr-tac`,
+        guidanceGroup: `ir`,
+        pylons: `Esterni 2, 12`,
+        description: `Missile IR corto raggio della classe SRAAM con forma stand-in DCS. Mostra il nome proprio AIM-9M su HUD e pagina STORES.`,
+        statusKey: `operativa`,
+        statusLabel: `Operativa (Boresight)`,
+        statusNote: `Funzionante in boresight; condivide classe e selettore con ASRAAM/IRIS-T.`,
+        range: `Corto raggio WVR (riferimento test classe IR: 1.5–1.9 NM su bersagli da trasporto).`,
+        guidance: `Infrarosso (IR) in <strong>boresight</strong> (diamante tratteggiato in ricerca, esagono su acquisizione).`,
+        bestUse: `Dogfight WVR e missioni di addestramento/test (es. Quick Start Task 3 contro bersagli aerei lenti).`,
+        procedure: [
+          `Da <span class="hud-code">MASS STBY</span> (<kbd>LAlt+M</kbd>), seleziona <kbd>RShift+1</kbd> o <kbd>K16 SRAM</kbd> su STORES.`,
+          `Imposta <span class="hud-code">MASS LIVE</span> (<kbd>LAlt+M</kbd>) e <span class="hud-code">Late Arm ARM</span> (<kbd>LCtrl+L</kbd>).`,
+          `Punta il muso sul bersaglio dentro portata visiva e premi <kbd>Space</kbd> una volta.`
+        ],
+        avoid: [
+          `Nessun tono di aggancio in cuffia; verifica <span class="hud-code">AIM-9M</span> riquadrato sull'HUD prima di premere <kbd>Space</kbd>.`,
+          `Con carico misto IR, <kbd>RShift+1</kbd> seleziona il pilone con numero più basso ancora carico.`,
+          `Senza missili IR a bordo, <kbd>RShift+1</kbd> mostra conteggio <span class="mono-figure">0</span>.`
+        ]
+      },
+      {
+        id: `irist`,
+        name: `IRIS-T (Partner Nations)`,
+        domain: `aa`,
+        domainLabel: `Aria-Aria (A/A)`,
+        subCategory: `WVR / Short Range`,
+        filterGroup: `wvr-tac`,
+        guidanceGroup: `ir`,
+        pylons: `Esterni 2, 12`,
+        description: `Missile IR corto raggio con modello 3D dedicato SYNTAX per nazioni partner (Italia, Germania, Spagna, Austria — non RAF).`,
+        statusKey: `operativa`,
+        statusLabel: `Operativa (Boresight)`,
+        statusNote: `Stessa logica di selezione e tiro dell'ASRAAM; mostra il nome IRIS-T.`,
+        range: `Corto raggio WVR (classe SRAAM; <span class="hud-code">IN RNG</span> basato su dati seeker).`,
+        guidance: `Infrarosso (IR) in <strong>boresight</strong> senza tono audio; esagono HUD ad acquisizione avvenuta.`,
+        bestUse: `Combattimento ravvicinato WVR in missioni ambientate con aeronautiche partner (es. Aeronautica Militare / Luftwaffe).`,
+        procedure: [
+          `Premi <kbd>LAlt+M</kbd> fino a <span class="hud-code">MASS LIVE</span> e <kbd>LCtrl+L</kbd> per <span class="hud-code">Late Arm ARM</span>.`,
+          `Premi <kbd>RShift+1</kbd> (o <kbd>K16</kbd> su STORES) verificando <span class="hud-code">IRIS-T</span> sull'HUD.`,
+          `Inquadra il target nel reticolo boresight e premi <kbd>Space</kbd> una volta.`
+        ],
+        avoid: [
+          `Non è un armamento della RAF FGR4 (segnalato "partner nations, not RAF" nel Mission Editor).`,
+          `Nessun tono acustico IR; senza selezione preventiva il grilletto spara il cannone.`
+        ]
+      },
+      {
+        id: `asraam-captive`,
+        name: `ASRAAM Captive`,
+        domain: `aa`,
+        domainLabel: `Aria-Aria (A/A)`,
+        subCategory: `Addestramento / Inerte`,
+        filterGroup: `wvr-tac`,
+        guidanceGroup: `balistica`,
+        pylons: `Esterni 2, 12`,
+        description: `Simulacro inerte d'addestramento con scheda kneeboard dedicata. Visibile anche sugli altri Typhoon in multiplayer dalla 1.0.6+.`,
+        statusKey: `non-operativa`,
+        statusLabel: `Inerte (Solo Training)`,
+        statusNote: `Nessun lancio reale; serve per peso, resistenza e addestramento procedure.`,
+        range: `N/A — missile simulato che non si separa dal rail.`,
+        guidance: `Simulazione seeker / addestramento senza rilascio.`,
+        bestUse: `Esercitazioni ACM/BFM, voli di addestramento realistici e gestione selettori senza consumare armamento reale.`,
+        procedure: [
+          `Carica nei piloni esterni nel Mission Editor e consulta la scheda dedicata su kneeboard (<kbd>RShift+K</kbd>).`,
+          `Esegui le procedure selettore <kbd>RShift+1</kbd> per esercitarti su simbologia e acquisizione.`
+        ],
+        avoid: [
+          `Non parte dal rail premendo il grilletto: non caricarlo al posto dell'ASRAAM vivo in missioni di combattimento.`
+        ]
+      },
+      {
+        id: `gun-aa`,
+        name: `Cannone Mauser BK-27 (A/A)`,
+        domain: `aa`,
+        domainLabel: `Aria-Aria (A/A)`,
+        subCategory: `Cannone 27 mm`,
+        filterGroup: `wvr-tac`,
+        guidanceGroup: `balistica`,
+        pylons: `Interno (150 colpi condivisi A/A + A/G)`,
+        description: `Cannone interno da 27 mm con 150 colpi totali. Dalla 1.0.7 la distanza HUD passa automaticamente da NM a piedi (ft) sotto corto raggio.`,
+        statusKey: `parziale`,
+        statusLabel: `Parziale / Untested`,
+        statusNote: `KNOWN_ISSUES: segnalato "untested on this build, may not fire"; lead pipper non ancora visto in DCS.`,
+        range: `Cortissimo raggio: scala lock 0–6.000 ft; anello distanza pieno a ~3.650 m.`,
+        guidance: `Balistico: croce fissa + 4 trattini; con lock radar mostra diamante + lead pipper e anello su HUD/casco.`,
+        bestUse: `Dogfight ravvicinato sotto i 6.000 ft o come ultima risorsa a missili esauriti.`,
+        procedure: [
+          `Premi <kbd>RShift+2</kbd> (<span class="hud-code">Stick: A-A selector aft, GUN</span>) o <kbd>K05 GUN</kbd> su STORES; verifica <span class="hud-code">GUN 150</span>.`,
+          `Opzionale: aggancia il bersaglio (<kbd>RShift+Enter</kbd> / <kbd>Enter</kbd>) per avere lead pipper e <span class="hud-code">IN RNG</span>.`,
+          `Imposta <kbd>LAlt+M</kbd> (<span class="hud-code">MASS LIVE</span>) e <kbd>LCtrl+L</kbd> (<span class="hud-code">Late Arm ARM</span>).`,
+          `Tieni premuto <kbd>Space</kbd> per fare fuoco; rilascia per interrompere.`
+        ],
+        avoid: [
+          `<strong>Possibile mancato fuoco:</strong> in KNOWN_ISSUES il cannone è ancora non testato in questa build.`,
+          `<strong>Regola di sicurezza critica:</strong> se premendo <kbd>Space</kbd> (trigger) dovesse sganciarsi una bomba, interrompi subito e segnalalo.`,
+          `Le 150 munizioni sono condivise con la modalità A/G; a <span class="hud-code">GUN 0</span> il mirino resta visibile ma il cannone è vuoto.`
+        ]
+      },
+      {
+        id: `apkws-aa`,
+        name: `APKWS (Modalità Aria vs Droni)`,
+        domain: `aa`,
+        domainLabel: `Aria-Aria (A/A)`,
+        subCategory: `Razzi Laser LAU-131`,
+        filterGroup: `wvr-tac`,
+        guidanceGroup: `laser`,
+        pylons: `Alari medi 3, 11 (pod LAU-131, 7 razzi)`,
+        description: `Pod lanciarazzi LAU-131 da 7 razzi a guida laser, sperimentato dalla RAF nel 2026 contro droni con lock radar e laser asservito.`,
+        statusKey: `operativa`,
+        statusLabel: `Operativa (Sperimentale)`,
+        statusNote: `Dalla alpha.9.7 IN RANGE misura 1–8 km sul target bloccato; laser SP only.`,
+        range: `1–8 km (cue <span class="hud-code">IN RANGE</span> attivo su bersaglio aereo bloccato).`,
+        guidance: `Semi-attivo Laser (SAL) con pod FLIR asservito al radar (<span class="hud-code">SLV RDR</span>).`,
+        bestUse: `Intercettazione a basso costo di droni e bersagli aerei lenti tra 1 e 8 km con visibilità radar e laser.`,
+        procedure: [
+          `In volo: <kbd>LAlt+M</kbd> (<span class="hud-code">MASS STBY</span>), poi <kbd>RAlt+3</kbd> o apri STORES.`,
+          `Blocca il contatto sul radar (<kbd>RShift+Enter</kbd> / <kbd>Enter</kbd>).`,
+          `Premi <kbd>K11 APK/WS</kbd> su STORES; con FLIR acceso verifica <span class="hud-code">SLV RDR</span> (<kbd>K17</kbd> se serve).`,
+          `Attiva il laser su FLIR (<kbd>K14 LASR</kbd> -> <span class="hud-code">LASE</span>; senza pod: <kbd>RShift+A</kbd> poi <kbd>RShift+F</kbd>).`,
+          `Imposta <span class="hud-code">MASS LIVE</span> (<kbd>LAlt+M</kbd>) e <span class="hud-code">Late Arm ARM</span> (<kbd>LCtrl+L</kbd>), poi premi <kbd>Space</kbd> una volta per razzo.`
+        ],
+        avoid: [
+          `L'HUD lampeggia <span class="hud-code">NO TGT</span> senza lock radar e <span class="hud-code">NO LASER</span> se il laser non illumina il target.`,
+          `Usa il grilletto <kbd>Space</kbd> (NON <kbd>RAlt+Space</kbd>) in modalità aria.`,
+          `Ricorda di fermare il laser (<kbd>K14</kbd> o <kbd>RShift+F</kbd>) e rimettere SAFE (<kbd>RShift+A</kbd>) a fine ingaggio; laser solo in Single Player.`
+        ]
+      },
+      {
+        id: `pwiv`,
+        name: `Paveway IV (PWIV)`,
+        domain: `ag`,
+        domainLabel: `Aria-Suolo (A/G)`,
+        subCategory: `Bomba GPS + Laser`,
+        filterGroup: `bvr-standoff`,
+        guidanceGroup: `laser`,
+        pylons: `Alari 4, 10, 14, 15 (e medi)`,
+        description: `Unica bomba guidata pienamente operativa in questa build: dual-mode GPS/INS autonomo alla separazione + guida laser terminale (codice 1688).`,
+        statusKey: `operativa`,
+        statusLabel: `Operativa (Con limiti)`,
+        statusNote: `Sgancia su coordinate GPS proprie; lasing finale attivo solo in Single Player.`,
+        range: `Zona rilascio <span class="hud-code">AUTO</span> da ~3.7 km a 20.000 ft; portata laser ~15 NM (oltre: <span class="hud-code">RANGE</span>).`,
+        guidance: `Doppia guida: GPS/INS (da designazione o punto CCIP) + Laser semi-attivo finale (codice <span class="mono-figure">1111–1788</span>).`,
+        bestUse: `Attacco di precisione su bersagli fissi (AUTO/CCIP anche senza pod) o veicoli in movimento (pod FLIR in <span class="hud-code">PT TRK</span> + laser in SP).`,
+        procedure: [
+          `<kbd>LAlt+M</kbd> (<span class="hud-code">MASS STBY</span>) -> <kbd>K02 PWIV</kbd> o <kbd>RShift+3</kbd>. Verifica <span class="hud-code">AUTO</span> (o cambia con <kbd>RAlt+B</kbd> in <span class="hud-code">CCIP</span>).`,
+          `Accendi il pod: <kbd>K15 FLIR ON</kbd> su STORES (richiede entrambi i generatori accesi; PBIT ~10 s).`,
+          `Scegli waypoint (<kbd>CHD</kbd>) e designa con <kbd>K12 DSG</kbd> o <kbd>RShift+D</kbd> (bersagli mobili: <kbd>K02 PT TRK</kbd> su FLIR).`,
+          `Arma il laser (<kbd>K14</kbd> o <kbd>RShift+A</kbd>) e porta <span class="hud-code">MASS LIVE</span> (<kbd>LAlt+M</kbd>).`,
+          `In <span class="hud-code">AUTO</span>: segui la linea di guida, tieni premuto <kbd>RAlt+Space</kbd> fino a <span class="hud-code">REL</span>. In <span class="hud-code">CCIP</span>: picchiata 20–25° ≤360 kt, premi <kbd>RAlt+Space</kbd> una volta.`,
+          `Al rilascio attiva laser (<kbd>RShift+F</kbd> / <kbd>K14</kbd>) fino all'impatto evitando <span class="hud-code">MASK</span>/<span class="hud-code">GMBL</span>; poi <kbd>RShift+F</kbd>, <kbd>LCtrl+M</kbd> ×2, <kbd>RShift+0</kbd>.`
+        ],
+        avoid: [
+          `<strong>Limiti separazione:</strong> testata solo fino a <strong>440 KIAS</strong> e <strong>15° di bank</strong>; sgancia preferibilmente ali livellate a <strong>≤ 360–365 kt</strong> (in picchiata ≤ 390 kt).`,
+          `In picchiata a 405–430 kt il cue può saltare o restare corto di 410–570 m; sopra i 440 kt rischio collisione col proprio jet.`,
+          `Se rilasci <kbd>RAlt+Space</kbd> prima di <span class="hud-code">REL</span> in AUTO non parte nulla (e non fare Alt-Tab tenendolo premuto).`,
+          `<strong>Laser solo Single Player</strong> (<span class="hud-code">MP CLIENT</span> in multiplayer).`
+        ]
+      },
+      {
+        id: `storm-shadow`,
+        name: `MBDA Storm Shadow (SS)`,
+        domain: `ag`,
+        domainLabel: `Aria-Suolo (A/G)`,
+        subCategory: `Missile da crociera`,
+        filterGroup: `bvr-standoff`,
+        guidanceGroup: `laser`,
+        pylons: `Esclusivamente stazioni 4 e 10`,
+        description: `Missile da crociera stand-off a lungo raggio (loadout Deep Strike). Modello 3D stand-in DCS; in 1.0.7 inviluppo esteso fino a Mach 0.95.`,
+        statusKey: `operativa`,
+        statusLabel: `Operativa (Fix 1.0.7)`,
+        statusNote: `Alzato limite a Mach 0.95, corretto countdown FLIR e spinta di espulsione da staz. 4/10.`,
+        range: `<strong>10 km – 250 km</strong> (<10 km: <span class="hud-code">TOO CLOSE</span>; >250 km: <span class="hud-code">OUT RNG</span>).`,
+        guidance: `Navigazione GPS/INS su coordinata fissa designata tramite waypoint o pod FLIR.`,
+        bestUse: `Distruzione a distanza di sicurezza di obiettivi statici di alto valore su <strong>terreno aperto e pianeggiante</strong>, avvicinandosi dal lato più basso.`,
+        procedure: [
+          `<kbd>LAlt+M</kbd> (<span class="hud-code">MASS STBY</span>) -> <kbd>K12 SS</kbd> su STORES (o <kbd>RShift+5</kbd>).`,
+          `Designa il bersaglio con <kbd>RShift+D</kbd> (usa il waypoint corrente se FLIR spento, o il punto pod se acceso).`,
+          `Verifica l'inviluppo su STORES: quota <strong>1.000–36.000 ft</strong>, velocità <strong>Mach 0.60–0.95</strong>, ali livellate (0.5–2 g) fino a <span class="hud-code">SS READY</span>.`,
+          `Imposta <span class="hud-code">MASS LIVE</span> (<kbd>LAlt+M</kbd>) e premi <kbd>RAlt+Space</kbd> una volta.`,
+          `Verifica il calo del conteggio <span class="hud-code">SS</span>, poi <kbd>RShift+U</kbd>, <kbd>LCtrl+M</kbd> ×2, <kbd>RShift+0</kbd>.`
+        ],
+        avoid: [
+          `<strong>Profilo finale radente:</strong> nei test si è schiantato 350 m – 1.8 km corto se davanti al target c'erano colline o edifici.`,
+          `Rifiuti noti: <span class="hud-code">SS TOO FAST</span> (>M0.95), <span class="hud-code">SS TOO HIGH</span>, <span class="hud-code">SS BANK</span>, <span class="hud-code">NOT IN ENV</span>, <span class="hud-code">NO GPS</span> (se un update DCS disattiva il GPS interno).`,
+          `Se prima tenevi premuto il pickle per Paveway in AUTO, rilascia e ripremi per Storm Shadow.`
+        ]
+      },
+      {
+        id: `apkws-ag`,
+        name: `APKWS (Modalità Aria-Suolo)`,
+        domain: `ag`,
+        domainLabel: `Aria-Suolo (A/G)`,
+        subCategory: `Razzi Laser LAU-131`,
+        filterGroup: `wvr-tac`,
+        guidanceGroup: `laser`,
+        pylons: `Alari medi 3, 11 (pod LAU-131, 7 razzi)`,
+        description: `Razzi guidati laser da 7 colpi per pod per attacchi di precisione ravvicinati su veicoli leggeri con designazione pod FLIR.`,
+        statusKey: `operativa`,
+        statusLabel: `Operativa`,
+        statusNote: `Pickle lancia il razzo e può avviare auto-lasing se designato e laser armato.`,
+        range: `Circa <strong>3 km</strong> in picchiata leggera verso il bersaglio.`,
+        guidance: `Semi-attivo Laser (SAL) sullo spot generato dal pod FLIR.`,
+        bestUse: `Attacchi rapidi contro blindati leggeri, camion o SAM leggeri in <strong>picchiata leggera a ~3 km</strong> con il muso puntato dritto sul bersaglio.`,
+        procedure: [
+          `Cancella eventuali lock aerei con <kbd>Backspace</kbd> (Return To Search).`,
+          `<kbd>LAlt+M</kbd> (<span class="hud-code">MASS STBY</span>) -> <kbd>K11 APK/WS</kbd> su STORES.`,
+          `Accendi il pod (<kbd>K15 FLIR ON</kbd>), punta il bersaglio e designa (<kbd>K12 DSG</kbd> -> verifica <span class="hud-code">DESIG</span>).`,
+          `Attiva il laser su FLIR (<kbd>K14 LASR/STBY</kbd> -> attendi <span class="hud-code">LASR/ON</span> e <span class="hud-code">LASE</span>).`,
+          `Imposta <span class="hud-code">MASS LIVE</span> (<kbd>LAlt+M</kbd>), verifica <span class="hud-code">IN RNG</span> e premi <kbd>RAlt+Space</kbd> una volta.`,
+          `Al termine spegni il laser (<kbd>K14</kbd>) e annulla la designazione (<kbd>K12 UNDO</kbd>).`
+        ],
+        avoid: [
+          `<strong>Non lanciare in volo livellato da alta quota:</strong> il razzo vede lo spot laser solo se quasi dritto davanti al muso, altrimenti sorvola il target.`,
+          `In A/G si usa <kbd>RAlt+Space</kbd> (NON <kbd>Space</kbd>); un rilascio può restare in coda 3 secondi dopo il rilascio tasto.`,
+          `Se rimane bloccato un lock aereo, usa <kbd>Backspace</kbd> e <kbd>RShift+0</kbd> prima di riselezionare <kbd>K11</kbd>; laser solo in Single Player.`
+        ]
+      },
+      {
+        id: `gun-ag`,
+        name: `Cannone Mauser BK-27 (A/G)`,
+        domain: `ag`,
+        domainLabel: `Aria-Suolo (A/G)`,
+        subCategory: `Cannone 27 mm`,
+        filterGroup: `wvr-tac`,
+        guidanceGroup: `balistica`,
+        pylons: `Interno (150 colpi condivisi A/A + A/G)`,
+        description: `Modalità strafing al suolo del cannone interno Mauser BK-27. L'HUD calcola e mostra il punto d'impatto al suolo dei proiettili.`,
+        statusKey: `parziale`,
+        statusLabel: `Parziale / Untested`,
+        statusNote: `Scheda kneeboard dedicata presente, ma cannone segnalato untested in KNOWN_ISSUES.`,
+        range: `Cortissimo raggio in picchiata visiva (strafing).`,
+        guidance: `Balistico / Calcolo punto d'impatto al suolo sull'HUD.`,
+        bestUse: `Mitragliamento a vista di bersagli terrestri leggeri non corazzati in picchiata.`,
+        procedure: [
+          `Apri STORES (<kbd>LAlt+M</kbd> -> STBY) e clicca <strong><kbd>K05 GUN</kbd> direttamente su STORES</strong> per entrare in A/G Gun.`,
+          `Porta <kbd>LAlt+M</kbd> su <span class="hud-code">MASS LIVE</span> e <kbd>LCtrl+L</kbd> su <span class="hud-code">Late Arm ARM</span>.`,
+          `Inquadra il bersaglio col simbolo d'impatto al suolo sull'HUD in picchiata.`,
+          `Tieni premuto <kbd>Space</kbd> (<span class="hud-code">Stick: trigger, fire</span>) per sparare.`
+        ],
+        avoid: [
+          `<strong>Errore comune #1:</strong> <kbd>RShift+2</kbd> seleziona il cannone <strong>A/A</strong>, NON quello A/G! Per passare in A/G clicca <kbd>K05</kbd> su STORES.`,
+          `<strong>Errore comune #2:</strong> <kbd>RAlt+Space</kbd> (Weapon Release) <strong>non ha alcun effetto</strong> sul cannone A/G: si spara con <kbd>Space</kbd> e serve <span class="hud-code">Late Arm ARM</span>.`,
+          `In KNOWN_ISSUES il cannone è ancora non testato nella build e potrebbe non sparare.`
+        ]
+      },
+      {
+        id: `brimstone-2`,
+        name: `MBDA Brimstone 2 (Laser)`,
+        domain: `ag`,
+        domainLabel: `Aria-Suolo (A/G)`,
+        subCategory: `Missile Controcarro`,
+        filterGroup: `wvr-tac`,
+        guidanceGroup: `laser`,
+        pylons: `Alari medi 3, 11 (lanciatori tripli, max 6x)`,
+        description: `Missile tattico controcarro a guida laser su lanciatori tripli esterni ai serbatoi (loadout CAS). Scheda kneeboard e conteggio su STORES presenti.`,
+        statusKey: `non-operativa`,
+        statusLabel: `Non Operativa (Alpha)`,
+        statusNote: `USER_MANUAL: "the Brimstone does not yet fire"; non usare per missioni A/G operative.`,
+        range: `Tattico corto-medio raggio (lancio disabilitato nella build corrente).`,
+        guidance: `Semi-attivo Laser tramite pod FLIR (in sviluppo meccanica pickle con auto-lasing singolo).`,
+        bestUse: `In questa build 1.0.7 solo per peso, profilo esterno e test di interfaccia/loadout CAS. Per colpire veicoli usa Paveway IV o APKWS.`,
+        procedure: [
+          `Caricabile tramite i loadout <em>CAS</em>, <em>CAS (Brimstone)</em> e <em>Strike and CAS</em> sui piloni 3 e 11.`,
+          `Selezionabile via ciclo <kbd>RShift+5</kbd> o STORES (nessun bind diretto di default); verifica il totale <span class="hud-code">BRIM</span>.`,
+          `Per attaccare bersagli reali nella 1.0.7 seleziona invece <kbd>RShift+3</kbd> (Paveway IV) o <kbd>K11</kbd> (APKWS).`
+        ],
+        avoid: [
+          `<strong>Non spara in questa build alpha:</strong> KNOWN_ISSUES raccomanda di caricare solo Paveway IV o Storm Shadow per A/G.`,
+          `Il contatore <span class="hud-code">BRIM</span> somma insieme Brimstone 2 e Brimstone RF se caricati in configurazione mista.`
+        ]
+      },
+      {
+        id: `brimstone-rf`,
+        name: `MBDA Brimstone RF`,
+        domain: `ag`,
+        domainLabel: `Aria-Suolo (A/G)`,
+        subCategory: `Missile Controcarro RF`,
+        filterGroup: `wvr-tac`,
+        guidanceGroup: `radar`,
+        pylons: `Alari medi 3, 11 (lanciatori tripli)`,
+        description: `Variante fire-and-forget con seeker radar a onde millimetriche (RF) dotata di scheda kneeboard dedicata tra le 6 carte A/G.`,
+        statusKey: `non-operativa`,
+        statusLabel: `Non Operativa (Alpha)`,
+        statusNote: `Presente in documentazione/store per peso e test futuri, ma non lancia in build 1.0.7.`,
+        range: `Tattico corto-medio raggio (lancio non operativo nella 1.0.7).`,
+        guidance: `Seeker radar attivo a onde millimetriche (RF).`,
+        bestUse: `Solo verifica scheda kneeboard (<kbd>RShift+K</kbd>) o simulazione peso loadout; non idoneo al combattimento effettivo nella 1.0.7.`,
+        procedure: [
+          `Controlla la variante effettiva caricata direttamente nel pannello loadout del Mission Editor.`,
+          `Per impiego A/G funzionante nella build 1.0.7 ripiega su Paveway IV o Storm Shadow.`
+        ],
+        avoid: [
+          `<strong>Non lancia nella build 1.0.7:</strong> non affidarti al conteggio <span class="hud-code">BRIM</span> su HUD/STORES per pianificare sortite CAS reali.`,
+          `Nessun tasto di selezione diretta predefinito.`
+        ]
+      }
+    ];
+
+    let state = {
+      category: 'all',
+      status: 'all',
+      guidance: 'all',
+      search: '',
+      viewMode: 'table',
+      selectedId: null
+    };
+
+    function getFilteredWeapons() {
+      const q = state.search.trim().toLowerCase();
+      return WEAPONS.filter(function(w) {
+        if (state.category === 'aa' && w.domain !== 'aa') return false;
+        if (state.category === 'ag' && w.domain !== 'ag') return false;
+        if (state.category === 'bvr-standoff' && w.filterGroup !== 'bvr-standoff') return false;
+        if (state.category === 'wvr-tac' && w.filterGroup !== 'wvr-tac') return false;
+
+        if (state.status !== 'all' && w.statusKey !== state.status) return false;
+        if (state.guidance !== 'all' && w.guidanceGroup !== state.guidance) return false;
+
+        if (q) {
+          const haystack = [
+            w.name,
+            w.domainLabel,
+            w.subCategory,
+            w.pylons,
+            w.description,
+            w.statusLabel,
+            w.statusNote,
+            w.range,
+            w.guidance,
+            w.bestUse,
+            w.procedure.join(' '),
+            w.avoid.join(' ')
+          ].join(' ').toLowerCase().replace(/<[^>]+>/g, ' ');
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function getStatusPillClass(statusKey) {
+      if (statusKey === 'operativa') return 'pill--ok';
+      if (statusKey === 'parziale') return 'pill--warn';
+      if (statusKey === 'non-operativa') return 'pill--err';
+      return 'pill--inert';
+    }
+
+    function getCardBorderClass(statusKey) {
+      if (statusKey === 'operativa') return 'weapon-card--ok';
+      if (statusKey === 'parziale') return 'weapon-card--warn';
+      if (statusKey === 'non-operativa') return 'weapon-card--err';
+      return 'weapon-card--inert';
+    }
+
+    function renderWeapons() {
+      const list = getFilteredWeapons();
+      const tbody = document.getElementById('weapons-tbody');
+      const cardsGrid = document.getElementById('weapons-cards');
+      const tableSec = document.getElementById('table-section');
+      const cardsSec = document.getElementById('cards-section');
+      const emptyEl = document.getElementById('empty-state');
+      const counter = document.getElementById('results-counter');
+
+      if (counter) {
+        counter.textContent = `Visualizzate ${list.length} di ${WEAPONS.length} armi`;
+      }
+
+      if (list.length === 0) {
+        if (tableSec) tableSec.classList.add('is-hidden');
+        if (cardsSec) cardsSec.classList.add('is-hidden');
+        if (emptyEl) emptyEl.classList.remove('is-hidden');
+        return;
+      }
+
+      if (emptyEl) emptyEl.classList.add('is-hidden');
+
+      if (state.viewMode === 'table') {
+        if (tableSec) tableSec.classList.remove('is-hidden');
+        if (cardsSec) cardsSec.classList.add('is-hidden');
+      } else {
+        if (tableSec) tableSec.classList.add('is-hidden');
+        if (cardsSec) cardsSec.classList.remove('is-hidden');
+      }
+
+      if (tbody) {
+        tbody.innerHTML = list.map(function(w) {
+          const domPill = w.domain === 'aa' ? 'pill--aa' : 'pill--ag';
+          const stPill = w.id === 'asraam-captive' ? 'pill--inert' : getStatusPillClass(w.statusKey);
+          const selClass = state.selectedId === w.id ? 'is-selected' : '';
+          const procHtml = w.procedure.map(function(p) { return `<li>${p}</li>`; }).join('');
+          const avoidHtml = w.avoid.map(function(a) { return `<li>${a}</li>`; }).join('');
+          return `
+            <tr class="${selClass}" tabindex="0" onclick="selectWeapon('${w.id}')" onkeydown="handleRowKey(event, '${w.id}')" style="cursor: pointer;" title="Clicca o premi Invio per aprire la scheda rapida in alto">
+              <td class="col-name">
+                <div class="weapon-name">${w.name}</div>
+                <div class="weapon-meta">
+                  <span class="pill ${domPill}">${w.domainLabel}</span>
+                  <span class="pill pill--inert">${w.subCategory}</span>
+                </div>
+                <div class="weapon-pylons">Piloni: ${w.pylons}</div>
+              </td>
+              <td class="col-desc">${w.description}</td>
+              <td class="col-status">
+                <span class="pill ${stPill}">${w.statusLabel}</span>
+                <div class="status-note">${w.statusNote}</div>
+              </td>
+              <td class="col-range">${w.range}</td>
+              <td class="col-guidance">${w.guidance}</td>
+              <td class="col-use">${w.bestUse}</td>
+              <td class="col-proc"><ol class="proc-list">${procHtml}</ol></td>
+              <td class="col-avoid"><ul class="avoid-list">${avoidHtml}</ul></td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      if (cardsGrid) {
+        cardsGrid.innerHTML = list.map(function(w) {
+          const domPill = w.domain === 'aa' ? 'pill--aa' : 'pill--ag';
+          const stPill = w.id === 'asraam-captive' ? 'pill--inert' : getStatusPillClass(w.statusKey);
+          const cardClass = w.id === 'asraam-captive' ? 'weapon-card--inert' : getCardBorderClass(w.statusKey);
+          const procHtml = w.procedure.map(function(p) { return `<li>${p}</li>`; }).join('');
+          const avoidHtml = w.avoid.map(function(a) { return `<li>${a}</li>`; }).join('');
+          return `
+            <article class="weapon-card ${cardClass}">
+              <div class="card-head">
+                <div>
+                  <div class="weapon-meta">
+                    <span class="pill ${domPill}">${w.domainLabel}</span>
+                    <span class="pill pill--inert">${w.subCategory}</span>
+                  </div>
+                  <h3 class="weapon-name" style="margin-top: var(--space-xs); margin-bottom: 0;">${w.name}</h3>
+                  <div class="weapon-pylons">Piloni: ${w.pylons}</div>
+                </div>
+                <span class="pill ${stPill}">${w.statusLabel}</span>
+              </div>
+              <p style="margin: 0; font-size: 0.875rem;">${w.description} <span style="color: var(--on-surface-variant);">(${w.statusNote})</span></p>
+              <div class="card-specs">
+                <div class="spec-item">
+                  <span class="label-mono">Range / Portata</span>
+                  <span style="font-size: 0.8125rem;">${w.range}</span>
+                </div>
+                <div class="spec-item">
+                  <span class="label-mono">Tipo di Guida</span>
+                  <span style="font-size: 0.8125rem;">${w.guidance}</span>
+                </div>
+              </div>
+              <div class="card-block">
+                <span class="label-mono">Miglior Impiego Operativo</span>
+                <span style="font-size: 0.8125rem;">${w.bestUse}</span>
+              </div>
+              <div class="card-block">
+                <span class="label-mono">Cosa Fare (Procedura &amp; Comandi)</span>
+                <ol class="proc-list">${procHtml}</ol>
+              </div>
+              <div class="card-block card-block--warn">
+                <span class="label-mono">Cosa Evitare / Bug Noti</span>
+                <ul class="avoid-list">${avoidHtml}</ul>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+    }
+
+    function selectWeapon(id) {
+      const w = WEAPONS.find(function(item) { return item.id === id; });
+      const panel = document.getElementById('spotlight-panel');
+      if (!w || !panel) return;
+
+      if (state.selectedId === id) {
+        closeSpotlight();
+        return;
+      }
+
+      state.selectedId = id;
+      const titleEl = document.getElementById('spot-title');
+      const metaEl = document.getElementById('spot-meta');
+      const useEl = document.getElementById('spot-use');
+      const procEl = document.getElementById('spot-proc');
+      const avoidEl = document.getElementById('spot-avoid');
+
+      if (titleEl) titleEl.textContent = `${w.name} — ${w.subCategory}`;
+      if (metaEl) {
+        const domPill = w.domain === 'aa' ? 'pill--aa' : 'pill--ag';
+        const stPill = w.id === 'asraam-captive' ? 'pill--inert' : getStatusPillClass(w.statusKey);
+        metaEl.innerHTML = `
+          <span class="pill ${domPill}">${w.domainLabel}</span>
+          <span class="pill ${stPill}">${w.statusLabel}</span>
+          <span class="pill pill--inert">Piloni: ${w.pylons}</span>
+        `;
+      }
+      if (useEl) useEl.innerHTML = `<strong>Impiego:</strong> ${w.bestUse}<br><br><strong>Portata:</strong> ${w.range}<br><strong>Guida:</strong> ${w.guidance}`;
+      if (procEl) procEl.innerHTML = w.procedure.map(function(p) { return `<li>${p}</li>`; }).join('');
+      if (avoidEl) avoidEl.innerHTML = w.avoid.map(function(a) { return `<li>${a}</li>`; }).join('');
+
+      panel.classList.remove('is-hidden');
+      renderWeapons();
+    }
+
+    function handleRowKey(evt, id) {
+      if (evt.key === 'Enter' || evt.key === ' ') {
+        evt.preventDefault();
+        selectWeapon(id);
+      }
+    }
+
+    function closeSpotlight() {
+      state.selectedId = null;
+      const panel = document.getElementById('spotlight-panel');
+      if (panel) panel.classList.add('is-hidden');
+      renderWeapons();
+    }
+
+    function setCategoryFilter(cat) {
+      state.category = cat;
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(function(btn) {
+        if (btn.getAttribute('data-cat') === cat) {
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-selected', 'true');
+        } else {
+          btn.classList.remove('is-active');
+          btn.setAttribute('aria-selected', 'false');
+        }
+      });
+      renderWeapons();
+    }
+
+    function setStatusFilter(val) {
+      state.status = val;
+      renderWeapons();
+    }
+
+    function setGuidanceFilter(val) {
+      state.guidance = val;
+      renderWeapons();
+    }
+
+    function handleSearchInput(val) {
+      state.search = val;
+      renderWeapons();
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      const btnTable = document.getElementById('btn-view-table');
+      const btnCards = document.getElementById('btn-view-cards');
+      if (btnTable && btnCards) {
+        if (mode === 'table') {
+          btnTable.className = 'btn btn--primary';
+          btnCards.className = 'btn btn--secondary';
+        } else {
+          btnTable.className = 'btn btn--secondary';
+          btnCards.className = 'btn btn--primary';
+        }
+      }
+      renderWeapons();
+    }
+
+    function resetFilters() {
+      state.category = 'all';
+      state.status = 'all';
+      state.guidance = 'all';
+      state.search = '';
+
+      const searchEl = document.getElementById('search-input');
+      const statusEl = document.getElementById('status-select');
+      const guidanceEl = document.getElementById('guidance-select');
+      if (searchEl) searchEl.value = '';
+      if (statusEl) statusEl.value = 'all';
+      if (guidanceEl) guidanceEl.value = 'all';
+
+      setCategoryFilter('all');
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      renderWeapons();
+    });
+  </script>
+<a href="index.html" aria-label="Torna alla home" style="position:fixed;right:16px;bottom:16px;z-index:9999;background:#161616;color:#fff;font:600 15px sans-serif;padding:14px 18px;text-decoration:none;border:1px solid #fff">Home</a>
+</body>
+</html>
